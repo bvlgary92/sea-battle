@@ -2692,5 +2692,10 @@
 
     document.getElementById('toMenuBtn').addEventListener('click', goHome);
   </script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sea-battle/sw.js').catch(() => {});
+  }
+</script>
 </body>
 </html>
