@@ -201,7 +201,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ==================== МЕНЮ ==================== */
     .menu-wrap {
       max-width: 760px;
       margin: 6px auto 0;
@@ -277,10 +276,6 @@
       transform: translateY(-3px) rotate(-0.5deg);
       box-shadow: 7px 7px 0 rgba(60, 54, 176, 0.28);
       background-color: #f8f8ff;
-    }
-
-    .mode-card:active {
-      transform: translateY(1px);
     }
 
     .mode-card svg {
@@ -377,6 +372,7 @@
       font-weight: 700;
       color: var(--sunk-red);
       min-height: 18px;
+      word-break: break-word;
     }
 
     .rules-switcher {
@@ -437,7 +433,6 @@
       padding: 8px 12px;
     }
 
-    /* ==================== СЕТКА 10x10 ==================== */
     .board-container {
       display: inline-flex;
       flex-direction: column;
@@ -478,9 +473,7 @@
       grid-template-rows: repeat(10, var(--cell-size));
       border: 3px solid var(--ink);
       border-radius: 3px;
-      box-shadow:
-        0 0 0 1px rgba(60, 54, 176, 0.25),
-        4px 4px 0 rgba(60, 54, 176, 0.14);
+      box-shadow: 0 0 0 1px rgba(60, 54, 176, 0.25), 4px 4px 0 rgba(60, 54, 176, 0.14);
       background: rgba(255, 255, 255, 0.45);
       position: relative;
     }
@@ -497,38 +490,16 @@
       transition: background 0.1s ease;
     }
 
-    .cell:hover {
-      background: rgba(99, 94, 224, 0.12);
-    }
-
-    .cell.preview-ok {
-      background: rgba(65, 201, 76, 0.28) !important;
-      outline: 2px dashed #259b2f;
-      outline-offset: -2px;
-    }
-
-    .cell.preview-bad {
-      background: rgba(217, 38, 38, 0.26) !important;
-      outline: 2px dashed #b91c1c;
-      outline-offset: -2px;
-    }
-
-    .cell.ship-part {
-      background: rgba(60, 54, 176, 0.13);
-    }
+    .cell:hover { background: rgba(99, 94, 224, 0.12); }
+    .cell.preview-ok { background: rgba(65, 201, 76, 0.28) !important; outline: 2px dashed #259b2f; outline-offset: -2px; }
+    .cell.preview-bad { background: rgba(217, 38, 38, 0.26) !important; outline: 2px dashed #b91c1c; outline-offset: -2px; }
+    .cell.ship-part { background: rgba(60, 54, 176, 0.13); }
 
     .ship-seg {
       position: absolute;
       inset: 2px;
       border: 2.2px solid var(--ink);
-      background:
-        repeating-linear-gradient(
-          -45deg,
-          rgba(60,54,176,0.16),
-          rgba(60,54,176,0.16) 2px,
-          rgba(255,255,255,0.65) 2px,
-          rgba(255,255,255,0.65) 5px
-        );
+      background: repeating-linear-gradient(-45deg, rgba(60,54,176,0.16), rgba(60,54,176,0.16) 2px, rgba(255,255,255,0.65) 2px, rgba(255,255,255,0.65) 5px);
       pointer-events: none;
     }
 
@@ -536,33 +507,13 @@
     .ship-seg.h-start  { border-radius: 50% 4px 4px 50%; border-right-style: dashed; }
     .ship-seg.h-mid    { border-radius: 2px; border-left-style: dashed; border-right-style: dashed; }
     .ship-seg.h-end    { border-radius: 4px 50% 50% 4px; border-left-style: dashed; }
-
     .ship-seg.v-start  { border-radius: 50% 50% 4px 4px; border-bottom-style: dashed; }
     .ship-seg.v-mid    { border-radius: 2px; border-top-style: dashed; border-bottom-style: dashed; }
     .ship-seg.v-end    { border-radius: 4px 4px 50% 50%; border-top-style: dashed; }
 
-    .ship-seg::after {
-      content: "";
-      position: absolute;
-      inset: 5px;
-      border: 1.5px solid rgba(60, 54, 176, 0.55);
-      border-radius: inherit;
-    }
-
     .cell.sunk .ship-seg {
       border-color: var(--sunk-red);
-      background:
-        repeating-linear-gradient(
-          -45deg,
-          rgba(217,38,38,0.28),
-          rgba(217,38,38,0.28) 2px,
-          rgba(255,230,230,0.7) 2px,
-          rgba(255,230,230,0.7) 5px
-        );
-    }
-
-    .cell.sunk .ship-seg::after {
-      border-color: rgba(217, 38, 38, 0.55);
+      background: repeating-linear-gradient(-45deg, rgba(217,38,38,0.28), rgba(217,38,38,0.28) 2px, rgba(255,230,230,0.7) 2px, rgba(255,230,230,0.7) 5px);
     }
 
     .mark-miss {
@@ -572,7 +523,6 @@
       border-radius: 50%;
       opacity: 0.78;
       pointer-events: none;
-      animation: popIn 0.18s ease;
     }
 
     .mark-hit {
@@ -581,7 +531,6 @@
       height: 82%;
       pointer-events: none;
       z-index: 3;
-      animation: boom 0.25s ease;
     }
 
     .mark-hit::before,
@@ -594,484 +543,69 @@
       height: 4px;
       background: var(--hit-orange);
       border-radius: 4px;
-      box-shadow: 0 0 4px rgba(255, 123, 0, 0.65);
     }
     .mark-hit::before { transform: translate(-50%, -50%) rotate(45deg); }
     .mark-hit::after  { transform: translate(-50%, -50%) rotate(-45deg); }
-
     .cell.sunk .mark-hit::before,
-    .cell.sunk .mark-hit::after {
-      background: var(--sunk-red);
-      box-shadow: 0 0 4px rgba(217, 38, 38, 0.65);
-    }
+    .cell.sunk .mark-hit::after { background: var(--sunk-red); }
 
-    @keyframes popIn {
-      from { transform: scale(0.2); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-
-    @keyframes boom {
-      0% { transform: scale(0.3) rotate(-15deg); opacity: 0.2; }
-      60% { transform: scale(1.22) rotate(5deg); }
-      100% { transform: scale(1) rotate(0deg); opacity: 1; }
-    }
-
-    /* ==================== РАССТАНОВКА ==================== */
-    .setup-layout {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: flex-start;
-      gap: 24px;
-      margin-top: 8px;
-    }
-
-    .setup-banner {
-      text-align: center;
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--ink);
-      margin-bottom: 10px;
-    }
-
-    .fleet-panel {
-      width: 100%;
-      max-width: 340px;
-      background: rgba(255, 255, 255, 0.88);
-      border: 2.5px solid var(--ink);
-      border-radius: 12px;
-      padding: 12px;
-      box-shadow: 4px 4px 0 rgba(60, 54, 176, 0.16);
-    }
-
-    .fleet-title {
-      font-weight: 900;
-      font-size: 16px;
-      color: var(--ink-dark);
-      margin: 0 0 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .fleet-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .fleet-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 6px 8px;
-      border-radius: 8px;
-      border: 2px solid transparent;
-      cursor: pointer;
-      transition: background 0.12s ease, border-color 0.12s ease;
-    }
-
-    .fleet-row:hover { background: #f0f1ff; }
+    .setup-layout { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 24px; margin-top: 8px; }
+    .setup-banner { text-align: center; font-size: 17px; font-weight: 800; color: var(--ink); margin-bottom: 10px; }
+    .fleet-panel { width: 100%; max-width: 340px; background: rgba(255, 255, 255, 0.88); border: 2.5px solid var(--ink); border-radius: 12px; padding: 12px; }
+    .fleet-title { font-weight: 900; font-size: 16px; color: var(--ink-dark); margin: 0 0 10px; display: flex; justify-content: space-between; align-items: center; }
+    .fleet-list { display: flex; flex-direction: column; gap: 8px; }
+    .fleet-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; }
     .fleet-row.selected { background: #e5e4ff; border-color: var(--ink); }
     .fleet-row.empty { opacity: 0.4; cursor: default; }
+    .fleet-count { font-weight: 900; font-size: 15px; color: var(--ink); min-width: 36px; text-align: right; }
+    .setup-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .setup-controls .sketch-btn { flex: 1 1 45%; }
+    .setup-start-row { margin-top: 10px; }
+    .setup-start-row .sketch-btn { width: 100%; font-size: 17px; padding: 12px; }
+    .orient-badge { font-size: 12px; color: #4f4a99; margin-top: 8px; text-align: center; }
+    .waiting-badge { margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: #e9f9ec; border: 2px dashed #2f9e44; color: #1f6f2e; font-size: 13px; font-weight: 700; text-align: center; display: none; }
+    .waiting-badge.active { display: block; }
 
-    .fleet-count {
-      font-weight: 900;
-      font-size: 15px;
-      color: var(--ink);
-      min-width: 36px;
-      text-align: right;
-    }
+    .battle-hud { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; padding: 8px 12px; background: rgba(255, 255, 255, 0.9); border: 2.5px solid var(--ink); border-radius: 12px; }
+    .player-badge { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; color: var(--ink-dark); }
+    .hud-center { text-align: center; }
+    .score-box { font-weight: 900; color: var(--ink); font-size: 15px; }
+    .score-box span { color: var(--sunk-red); font-size: 18px; }
+    .room-pill { display: none; margin-top: 2px; font-size: 12px; font-weight: 800; color: #2f9e44; background: #ebfaee; border: 1.5px solid #2f9e44; border-radius: 999px; padding: 1px 8px; }
+    .room-pill.visible { display: inline-block; }
+    .battle-status { text-align: center; font-weight: 800; font-size: 16px; color: var(--ink); min-height: 24px; margin-bottom: 8px; }
+    .bonus-bar { display: none; justify-content: center; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .bonus-bar.visible { display: flex; }
+    .bonus-btn.active { background: #fff1dc; border-color: var(--hit-orange); color: #b54708; }
+    .arsenal-drawer { display: none; width: 100%; max-width: 680px; margin: 0 auto 10px; padding: 8px 12px; background: rgba(255, 255, 255, 0.95); border: 2.5px dashed var(--ink); border-radius: 12px; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .arsenal-drawer.open { display: flex; }
+    .weapon-chip { font-family: inherit; font-size: 13px; font-weight: 800; padding: 6px 10px; border-radius: 9px; border: 2px solid var(--ink); background: #f5f5ff; color: var(--ink-dark); cursor: pointer; }
+    .weapon-chip.selected { background: #fff1dc; border-color: var(--hit-orange); color: #b54708; }
+    .cell.aoe-preview { background: rgba(255, 123, 0, 0.24) !important; outline: 2px dashed var(--hit-orange); outline-offset: -2px; }
+    .cell.aoe-center { background: rgba(217, 38, 38, 0.32) !important; outline: 2px solid var(--sunk-red); outline-offset: -2px; }
+    .cell.last-shot::after { content: ""; position: absolute; inset: 2px; border: 2.5px solid #ff7b00; border-radius: 50%; pointer-events: none; }
+    .quick-chat-bar { display: none; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .quick-chat-bar.visible { display: flex; }
+    .quick-msg-btn { font-family: inherit; font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px; border: 2px solid var(--ink); background: #fff; color: var(--ink-dark); cursor: pointer; }
+    .chat-toast { text-align: center; font-size: 13px; font-weight: 800; color: #2f9e44; min-height: 18px; margin-top: 6px; }
+    .battle-boards { display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .turn-arrow-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 62px; }
+    .turn-arrow { width: 52px; height: 52px; transition: transform 0.28s ease; }
+    .turn-arrow.left { transform: rotate(180deg); }
+    .turn-arrow-label { font-size: 11px; font-weight: 900; color: #21882a; margin-top: 2px; }
+    .board-side { display: flex; flex-direction: column; align-items: center; }
+    .board-side.active-target .board-frame { box-shadow: 0 0 0 3px rgba(65, 201, 76, 0.65), 4px 4px 0 rgba(60, 54, 176, 0.16); }
+    .board-sub { font-size: 12px; color: #524d96; margin-top: 4px; font-weight: 700; }
 
-    .setup-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .setup-controls .sketch-btn {
-      flex: 1 1 45%;
-    }
-
-    .setup-start-row {
-      margin-top: 10px;
-    }
-
-    .setup-start-row .sketch-btn {
-      width: 100%;
-      font-size: 17px;
-      padding: 12px;
-    }
-
-    .orient-badge {
-      font-size: 12px;
-      color: #4f4a99;
-      margin-top: 8px;
-      text-align: center;
-    }
-
-    .waiting-badge {
-      margin-top: 10px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: #e9f9ec;
-      border: 2px dashed #2f9e44;
-      color: #1f6f2e;
-      font-size: 13px;
-      font-weight: 700;
-      text-align: center;
-      display: none;
-    }
-
-    .waiting-badge.active {
-      display: block;
-    }
-
-    /* ==================== БОЙ ==================== */
-    .battle-hud {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-      padding: 8px 12px;
-      background: rgba(255, 255, 255, 0.9);
-      border: 2.5px solid var(--ink);
-      border-radius: 12px;
-      box-shadow: 3px 3px 0 rgba(60, 54, 176, 0.16);
-    }
-
-    .player-badge {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 15px;
-      color: var(--ink-dark);
-    }
-
-    .avatar-sketch {
-      width: 38px;
-      height: 38px;
-      border: 2px solid var(--ink);
-      border-radius: 8px;
-      background: #f5f5ff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .hud-center {
-      text-align: center;
-    }
-
-    .score-box {
-      font-weight: 900;
-      color: var(--ink);
-      font-size: 15px;
-    }
-
-    .score-box span {
-      color: var(--sunk-red);
-      font-size: 18px;
-    }
-
-    .room-pill {
-      display: none;
-      margin-top: 2px;
-      font-size: 12px;
-      font-weight: 800;
-      color: #2f9e44;
-      background: #ebfaee;
-      border: 1.5px solid #2f9e44;
-      border-radius: 999px;
-      padding: 1px 8px;
-    }
-
-    .room-pill.visible {
-      display: inline-block;
-    }
-
-    .battle-status {
-      text-align: center;
-      font-weight: 800;
-      font-size: 16px;
-      color: var(--ink);
-      min-height: 24px;
-      margin-bottom: 8px;
-    }
-
-    .bonus-bar {
-      display: none;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .bonus-bar.visible {
-      display: flex;
-    }
-
-    .bonus-btn.active {
-      background: #fff1dc;
-      border-color: var(--hit-orange);
-      color: #b54708;
-      box-shadow: 0 0 0 2px rgba(255, 123, 0, 0.35);
-    }
-
-    .arsenal-drawer {
-      display: none;
-      width: 100%;
-      max-width: 680px;
-      margin: 0 auto 10px;
-      padding: 8px 12px;
-      background: rgba(255, 255, 255, 0.95);
-      border: 2.5px dashed var(--ink);
-      border-radius: 12px;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .arsenal-drawer.open {
-      display: flex;
-    }
-
-    .weapon-chip {
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 800;
-      padding: 6px 10px;
-      border-radius: 9px;
-      border: 2px solid var(--ink);
-      background: #f5f5ff;
-      color: var(--ink-dark);
-      cursor: pointer;
-    }
-
-    .weapon-chip.selected {
-      background: #fff1dc;
-      border-color: var(--hit-orange);
-      color: #b54708;
-    }
-
-    .weapon-chip.locked {
-      opacity: 0.55;
-      border-style: dashed;
-      cursor: not-allowed;
-    }
-
-    .cell.aoe-preview {
-      background: rgba(255, 123, 0, 0.24) !important;
-      outline: 2px dashed var(--hit-orange);
-      outline-offset: -2px;
-    }
-
-    .cell.aoe-center {
-      background: rgba(217, 38, 38, 0.32) !important;
-      outline: 2px solid var(--sunk-red);
-      outline-offset: -2px;
-    }
-
-    .cell.last-shot::after {
-      content: "";
-      position: absolute;
-      inset: 2px;
-      border: 2.5px solid #ff7b00;
-      border-radius: 50%;
-      pointer-events: none;
-      animation: popIn 0.25s ease;
-    }
-
-    @keyframes shakeBoard {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-5px) rotate(-0.4deg); }
-      40% { transform: translateX(5px) rotate(0.4deg); }
-      60% { transform: translateX(-4px); }
-      80% { transform: translateX(4px); }
-    }
-
-    .board-frame.shake {
-      animation: shakeBoard 0.32s ease;
-    }
-
-    .quick-chat-bar {
-      display: none;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 12px;
-    }
-
-    .quick-chat-bar.visible {
-      display: flex;
-    }
-
-    .quick-msg-btn {
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 2px solid var(--ink);
-      background: #fff;
-      color: var(--ink-dark);
-      cursor: pointer;
-    }
-
-    .quick-msg-btn:hover {
-      background: #eef0ff;
-    }
-
-    .chat-toast {
-      text-align: center;
-      font-size: 13px;
-      font-weight: 800;
-      color: #2f9e44;
-      min-height: 18px;
-      margin-top: 6px;
-    }
-
-    .battle-boards {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .turn-arrow-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-width: 62px;
-    }
-
-    .turn-arrow {
-      width: 52px;
-      height: 52px;
-      transition: transform 0.28s cubic-bezier(.34,1.56,.64,1);
-      filter: drop-shadow(2px 3px 0 rgba(37, 32, 125, 0.22));
-    }
-
-    .turn-arrow.left {
-      transform: rotate(180deg);
-    }
-
-    .turn-arrow-label {
-      font-size: 11px;
-      font-weight: 900;
-      color: #21882a;
-      margin-top: 2px;
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    .board-side {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .board-side.active-target .board-frame {
-      box-shadow:
-        0 0 0 3px rgba(65, 201, 76, 0.65),
-        4px 4px 0 rgba(60, 54, 176, 0.16);
-    }
-
-    .board-sub {
-      font-size: 12px;
-      color: #524d96;
-      margin-top: 4px;
-      font-weight: 700;
-    }
-
-    /* ==================== МОДАЛЬНЫЕ ОКНА ==================== */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(31, 24, 58, 0.58);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-      backdrop-filter: blur(2px);
-    }
-
-    .modal-backdrop.active {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 420px;
-      background:
-        linear-gradient(to right, rgba(110,168,224,0.28) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(110,168,224,0.28) 1px, transparent 1px),
-        #ffffff;
-      background-size: 18px 18px;
-      border: 3.5px solid var(--ink);
-      border-radius: 14px;
-      padding: 24px 20px;
-      text-align: center;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
-      animation: popIn 0.2s ease;
-    }
-
-    .modal-card h2 {
-      margin: 0 0 10px;
-      font-size: 28px;
-      color: var(--ink);
-    }
-
-    .modal-card p {
-      margin: 0 0 18px;
-      font-size: 16px;
-      color: var(--ink-dark);
-      line-height: 1.4;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(31, 24, 58, 0.58); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    .modal-backdrop.active { display: flex; }
+    .modal-card { width: 100%; max-width: 420px; background: #fff; border: 3.5px solid var(--ink); border-radius: 14px; padding: 24px 20px; text-align: center; }
+    .modal-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
     @media (max-width: 820px) {
-      :root {
-        --cell-size: clamp(26px, 8.2vw, 34px);
-      }
-
-      .battle-boards {
-        flex-direction: column;
-        gap: 10px;
-      }
-
-      .turn-arrow.right { transform: rotate(90deg); }
-      .turn-arrow.left  { transform: rotate(-90deg); }
-
-      .turn-arrow-wrap {
-        flex-direction: row;
-        gap: 8px;
-      }
-
-      .mode-cards,
-      .lobby-grid {
-        grid-template-columns: 1fr;
-        max-width: 340px;
-        margin-left: auto;
-        margin-right: auto;
-      }
+      :root { --cell-size: clamp(26px, 8.2vw, 34px); }
+      .battle-boards { flex-direction: column; gap: 10px; }
+      .mode-cards, .lobby-grid { grid-template-columns: 1fr; max-width: 340px; margin-left: auto; margin-right: auto; }
     }
   </style>
 </head>
@@ -1087,7 +621,6 @@
       </header>
       <div class="red-line"></div>
 
-      <!-- 1. МЕНЮ -->
       <section id="menuScreen" class="screen active">
         <div class="menu-wrap">
           <div class="menu-hero">
@@ -1102,27 +635,10 @@
 
           <div class="mode-cards">
             <button class="mode-card" id="modeBotBtn" type="button">
-              <svg viewBox="0 0 100 100" fill="none">
-                <rect x="18" y="24" width="64" height="52" rx="10" stroke="#3c36b0" stroke-width="4" fill="#eef0ff"/>
-                <line x1="50" y1="24" x2="50" y2="10" stroke="#3c36b0" stroke-width="4" stroke-linecap="round"/>
-                <circle cx="50" cy="8" r="5" fill="#3c36b0"/>
-                <circle cx="36" cy="46" r="6" stroke="#3c36b0" stroke-width="3.5" fill="#fff"/>
-                <circle cx="64" cy="46" r="6" stroke="#3c36b0" stroke-width="3.5" fill="#fff"/>
-                <path d="M36 62 L64 62" stroke="#3c36b0" stroke-width="4" stroke-linecap="round"/>
-                <path d="M12 42 L18 42 M82 42 L88 42" stroke="#3c36b0" stroke-width="4" stroke-linecap="round"/>
-              </svg>
               <div class="mode-card-title">С ботом</div>
               <div class="mode-card-desc">Сразись с Капитаном Джеком</div>
             </button>
-
             <button class="mode-card" id="modeOnlineBtn" type="button">
-              <svg viewBox="0 0 100 100" fill="none">
-                <circle cx="50" cy="50" r="34" stroke="#2d7a46" stroke-width="4" fill="#f1fbf4"/>
-                <ellipse cx="50" cy="50" rx="16" ry="34" stroke="#2d7a46" stroke-width="3"/>
-                <line x1="16" y1="50" x2="84" y2="50" stroke="#2d7a46" stroke-width="3"/>
-                <path d="M22 32 Q50 42 78 32" stroke="#2d7a46" stroke-width="2.5" fill="none"/>
-                <path d="M22 68 Q50 58 78 68" stroke="#2d7a46" stroke-width="2.5" fill="none"/>
-              </svg>
               <div class="mode-card-title">Онлайн (с сыном)</div>
               <div class="mode-card-desc">Игра по коду комнаты из любой страны</div>
             </button>
@@ -1138,13 +654,10 @@
                 </div>
                 <div id="createdRoomArea" style="display:none;">
                   <div class="lobby-code-display" id="createdRoomCode">00000</div>
-                  <div>
-                    <button class="sketch-btn" id="copyCodeBtn" type="button">📋 Скопировать код</button>
-                  </div>
+                  <div><button class="sketch-btn" id="copyCodeBtn" type="button">📋 Скопировать код</button></div>
                 </div>
                 <button class="sketch-btn green" id="createRoomBtn" type="button">Создать комнату</button>
               </div>
-
               <div class="lobby-box">
                 <div>
                   <div style="font-weight:800;color:var(--ink);">Присоединиться</div>
@@ -1158,39 +671,25 @@
             <div class="lobby-error" id="lobbyError"></div>
           </div>
 
-          <div class="rules-switcher" role="radiogroup" aria-label="Правила игры">
+          <div class="rules-switcher">
             <div class="rule-option selected" id="ruleClassicBtn" data-rule="classic">
-              <span class="rule-dot"></span>
-              <span>Классический режим</span>
+              <span class="rule-dot"></span><span>Классический режим</span>
             </div>
             <div class="rule-option" id="ruleExtendedBtn" data-rule="extended">
-              <span class="rule-dot"></span>
-              <span>Расширенный режим</span>
+              <span class="rule-dot"></span><span>Расширенный режим</span>
             </div>
           </div>
-
-          <div class="rule-hint" id="ruleHint">
-            Классический режим: обычный флот 10 кораблей, только точные выстрелы по клеткам.
-          </div>
+          <div class="rule-hint" id="ruleHint">Классический режим: обычный флот 10 кораблей, только точные выстрелы по клеткам.</div>
         </div>
       </section>
 
-      <!-- 2. РАССТАНОВКА -->
       <section id="setupScreen" class="screen">
         <div class="setup-banner" id="setupBanner">Расстановка кораблей</div>
-
         <div class="setup-layout">
-          <div class="board-container">
-            <div class="grid-with-coords" id="setupGridWrap"></div>
-          </div>
-
+          <div class="board-container"><div class="grid-with-coords" id="setupGridWrap"></div></div>
           <aside class="fleet-panel">
-            <div class="fleet-title">
-              <span>Твой флот</span>
-              <span id="fleetLeftCount">0/10</span>
-            </div>
+            <div class="fleet-title"><span>Твой флот</span><span id="fleetLeftCount">0/10</span></div>
             <div class="fleet-list" id="fleetList"></div>
-
             <div class="setup-controls">
               <button class="sketch-btn" id="rotateBtn" type="button">↻ Повернуть</button>
               <button class="sketch-btn" id="autoPlaceBtn" type="button">⇄ Авто</button>
@@ -1198,97 +697,47 @@
               <button class="sketch-btn" id="saveLayoutBtn" type="button">💾 Сохранить</button>
               <button class="sketch-btn" id="loadLayoutBtn" type="button">📂 Загрузить</button>
             </div>
-            <div class="orient-badge" id="orientBadge">Ориентация: горизонтально (клавиша R или пробел)</div>
-
-            <div class="setup-start-row">
-              <button class="sketch-btn primary" id="startBattleBtn" type="button" disabled>▶▶ В бой!</button>
-            </div>
-            <div class="waiting-badge" id="waitingReadyBadge">
-              Твой флот готов! Ждём, пока соперник расставит корабли...
-            </div>
+            <div class="orient-badge" id="orientBadge">Ориентация: горизонтально</div>
+            <div class="setup-start-row"><button class="sketch-btn primary" id="startBattleBtn" type="button" disabled>▶▶ В бой!</button></div>
+            <div class="waiting-badge" id="waitingReadyBadge">Твой флот готов! Ждём соперника...</div>
           </aside>
         </div>
       </section>
 
-      <!-- 3. БОЙ -->
       <section id="battleScreen" class="screen">
         <div class="battle-hud">
-          <div class="player-badge">
-            <div class="avatar-sketch" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="8" r="4" stroke="#2d7a46" stroke-width="2"/>
-                <path d="M5 20c0-4 3-6 7-6s7 2 7 6" stroke="#2d7a46" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <span id="leftPlayerName">Игрок</span>
-          </div>
-
+          <div class="player-badge"><span id="leftPlayerName">Игрок</span></div>
           <div class="hud-center">
-            <div class="score-box">
-              Попадания: <span id="scoreDisplay">0 : 0</span>
-            </div>
+            <div class="score-box">Попадания: <span id="scoreDisplay">0 : 0</span></div>
             <div class="room-pill" id="roomPill">Код: 00000</div>
           </div>
-
-          <div class="player-badge">
-            <span id="rightPlayerName">Капитан Джек</span>
-            <div class="avatar-sketch" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-                <path d="M4 9l8-4 8 4-2 2H6L4 9z" stroke="#3c36b0" stroke-width="2" fill="#e8e7ff"/>
-                <circle cx="12" cy="14" r="4" stroke="#3c36b0" stroke-width="2"/>
-                <path d="M8 21h8" stroke="#3c36b0" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
-          </div>
+          <div class="player-badge"><span id="rightPlayerName">Капитан Джек</span></div>
         </div>
-
-        <div class="battle-status" id="battleStatus">Твой ход! Стреляй по правому полю.</div>
-
+        <div class="battle-status" id="battleStatus">Твой ход!</div>
         <div class="bonus-bar" id="bonusBar">
-          <button class="sketch-btn bonus-btn" id="arsenalToggleBtn" type="button">
-            🧰 Арсенал / Бомбы
-          </button>
-          <button class="sketch-btn bonus-btn active" id="standardShotBtn" type="button">
-            🎯 Выстрел 1×1
-          </button>
-          <button class="sketch-btn bonus-btn" id="bombBonusBtn" type="button">
-            💣 Бомба 3×3 (<span id="bombCountText">2</span>)
-          </button>
-          <span style="font-size:12px;color:#4f4a99;">Наведи на поле врага — покажу зону удара</span>
+          <button class="sketch-btn bonus-btn" id="arsenalToggleBtn" type="button">🧰 Арсенал / Бомбы</button>
+          <button class="sketch-btn bonus-btn active" id="standardShotBtn" type="button">🎯 Выстрел 1×1</button>
+          <button class="sketch-btn bonus-btn" id="bombBonusBtn" type="button">💣 Бомба 3×3 (<span id="bombCountText">2</span>)</button>
         </div>
-
         <div class="arsenal-drawer" id="arsenalDrawer"></div>
-
         <div class="battle-boards">
           <div class="board-side" id="leftBoardSide">
             <div class="board-header-label" id="leftBoardLabel">Твой флот</div>
             <div class="grid-with-coords" id="leftBattleGrid"></div>
             <div class="board-sub" id="leftShipsLeft">Кораблей: 10</div>
           </div>
-
           <div class="turn-arrow-wrap">
             <svg id="turnArrow" class="turn-arrow right" viewBox="0 0 60 60" fill="none">
-              <path d="M8 10 L52 30 L8 50 L18 30 Z"
-                    fill="#41c94c"
-                    stroke="#256f2c"
-                    stroke-width="3.5"
-                    stroke-linejoin="round"/>
-              <path d="M16 19 L38 30 L16 41"
-                    stroke="rgba(255,255,255,0.65)"
-                    stroke-width="2.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"/>
+              <path d="M8 10 L52 30 L8 50 L18 30 Z" fill="#41c94c" stroke="#256f2c" stroke-width="3.5" stroke-linejoin="round"/>
             </svg>
             <div class="turn-arrow-label" id="turnArrowLabel">Твой ход</div>
           </div>
-
           <div class="board-side active-target" id="rightBoardSide">
             <div class="board-header-label" id="rightBoardLabel">Противник</div>
             <div class="grid-with-coords" id="rightBattleGrid"></div>
             <div class="board-sub" id="rightShipsLeft">Кораблей: 10</div>
           </div>
         </div>
-
         <div class="chat-toast" id="chatToast"></div>
         <div class="quick-chat-bar" id="quickChatBar">
           <button class="quick-msg-btn" type="button" data-msg="Мимо! 😄">Мимо! 😄</button>
@@ -1300,7 +749,6 @@
     </div>
   </div>
 
-  <!-- Модальное окно победы/поражения -->
   <div class="modal-backdrop" id="endModal">
     <div class="modal-card">
       <h2 id="endModalTitle">Победа!</h2>
@@ -1314,279 +762,114 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import {
-      getAuth,
-      signInAnonymously,
-      signInWithCustomToken
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      getDoc,
-      setDoc,
-      updateDoc,
-      onSnapshot
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getDatabase, ref, set, get, update, onValue, off } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
 
     const SIZE = 10;
     const LETTERS = ['А', 'Б', 'В', 'Г', 'Д', 'Е', 'Ж', 'З', 'И', 'К'];
     const FLEET_DEF = [4, 3, 3, 2, 2, 2, 1, 1, 1, 1];
-    // Коды клеток: 0 = пусто, 1 = корабль, 2 = промах, 3 = попадание, 4 = потоплен
 
-    // ==================== FIREBASE ====================
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'sea-battle-notebook';
-    let db = null;
+    const firebaseConfig = {
+      apiKey: "AIzaSyAht12M4RqO2-YzLkv94xYspkvpz6wSq2o",
+      authDomain: "sea-battle-8ded8.firebaseapp.com",
+      databaseURL: "https://sea-battle-8ded8-default-rtdb.firebaseio.com",
+      projectId: "sea-battle-8ded8",
+      storageBucket: "sea-battle-8ded8.firebasestorage.app",
+      messagingSenderId: "1090442930063",
+      appId: "1:1090442930063:web:cdcc481be2f3b65bd94dfa"
+    };
+
+    let rtdb = null;
     let auth = null;
     let currentUser = null;
-    let roomUnsub = null;
+    let roomRefActive = null;
+    let roomListenerActive = null;
     let fbReadyPromise = null;
+
+    function withTimeout(promise, ms, label) {
+      return Promise.race([
+        promise,
+        new Promise((_, reject) => setTimeout(() => reject(new Error(`${label} (таймаут ${ms / 1000}с). Проверь правила Realtime Database и Anonymous Auth в Firebase.`)), ms))
+      ]);
+    }
 
     async function ensureFirebase() {
       if (fbReadyPromise) return fbReadyPromise;
       fbReadyPromise = (async () => {
-        const defaultFirebaseConfig = {
-          apiKey: "AIzaSyAht12M4RqO2-YzLkv94xYspkvpz6wSq2o",
-          authDomain: "sea-battle-8ded8.firebaseapp.com",
-          databaseURL: "https://sea-battle-8ded8-default-rtdb.firebaseio.com",
-          projectId: "sea-battle-8ded8",
-          storageBucket: "sea-battle-8ded8.firebasestorage.app",
-          messagingSenderId: "1090442930063",
-          appId: "1:1090442930063:web:cdcc481be2f3b65bd94dfa"
-        };
-        let firebaseConfig = defaultFirebaseConfig;
-        try {
-          if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-            const parsed = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
-            if (parsed && parsed.apiKey) firebaseConfig = parsed;
-          }
-        } catch {
-          firebaseConfig = defaultFirebaseConfig;
-        }
         const app = initializeApp(firebaseConfig);
-        db = getFirestore(app);
+        rtdb = getDatabase(app);
         auth = getAuth(app);
-
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          const cred = await signInWithCustomToken(auth, __initial_auth_token);
-          currentUser = cred.user;
-        } else {
-          const cred = await signInAnonymously(auth);
-          currentUser = cred.user;
-        }
+        const cred = await withTimeout(signInAnonymously(auth), 10000, 'Вход в Firebase');
+        currentUser = cred.user;
         return true;
-      })();
+      })().catch((e) => {
+        fbReadyPromise = null;
+        throw e;
+      });
       return fbReadyPromise;
     }
 
-    function roomDocRef(code) {
-      return doc(db, 'artifacts', appId, 'public', 'data', 'sea_battle_rooms', code);
+    function getRoomRef(code) {
+      return ref(rtdb, `sea_battle_rooms/${code}`);
     }
 
     function generateRoomCode() {
-      const num = Math.floor(Math.random() * 100000);
-      return String(num).padStart(5, '0');
+      return String(Math.floor(Math.random() * 100000)).padStart(5, '0');
     }
 
     function normalizeNumericCode(raw) {
       return String(raw || '').replace(/\D+/g, '').slice(0, 5);
     }
 
-    function serializeBoard(board) {
-      return JSON.stringify(board);
-    }
-
-    function deserializeBoard(str) {
-      if (!str) return createEmptyBoard();
-      return typeof str === 'string' ? JSON.parse(str) : str;
-    }
-
-    // ==================== ЗВУК (Web Audio API) ====================
-    let audioCtx = null;
     let soundEnabled = true;
-
-    function ensureAudio() {
-      if (!soundEnabled) return null;
-      if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return null;
-        audioCtx = new Ctx();
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
-      }
-      return audioCtx;
-    }
-
-    function playTone(freqStart, freqEnd, duration, type = 'sine', vol = 0.12) {
-      const ctx = ensureAudio();
-      if (!ctx) return;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freqStart, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(Math.max(30, freqEnd), ctx.currentTime + duration);
-      gain.gain.setValueAtTime(vol, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + duration);
-    }
-
-    function playNoise(duration, vol = 0.14) {
-      const ctx = ensureAudio();
-      if (!ctx) return;
-      const bufferSize = Math.floor(ctx.sampleRate * duration);
-      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-      const data = buffer.getChannelData(0);
-      for (let i = 0; i < bufferSize; i++) {
-        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
-      }
-      const noise = ctx.createBufferSource();
-      noise.buffer = buffer;
-      const gain = ctx.createGain();
-      gain.gain.setValueAtTime(vol, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
-      noise.connect(gain);
-      gain.connect(ctx.destination);
-      noise.start();
-    }
-
-    const sfx = {
-      click: () => playTone(520, 680, 0.055, 'triangle', 0.07),
-      miss:  () => playTone(260, 140, 0.16, 'sine', 0.08),
-      hit:   () => { playNoise(0.22, 0.14); playTone(190, 75, 0.18, 'sawtooth', 0.1); },
-      sunk:  () => { playNoise(0.4, 0.2); playTone(140, 42, 0.38, 'square', 0.11); },
-      win:   () => {
-        playTone(440, 440, 0.14, 'triangle', 0.1);
-        setTimeout(() => playTone(554, 554, 0.14, 'triangle', 0.1), 130);
-        setTimeout(() => playTone(659, 880, 0.28, 'triangle', 0.12), 260);
-      }
-    };
-
-    // ==================== СОСТОЯНИЕ И АРСЕНАЛ ====================
-    const nameInput = document.getElementById('playerNameInput');
-    const savedName = (() => {
-      try { return localStorage.getItem('sea_battle_name') || 'Игрок'; }
-      catch { return 'Игрок'; }
-    })();
-    nameInput.value = savedName;
-
-    function getPlayerName() {
-      const n = (nameInput.value || '').trim();
-      return n || 'Игрок';
-    }
+    const sfx = { click: () => {}, miss: () => {}, hit: () => {}, sunk: () => {}, win: () => {} };
 
     const WEAPON_CATALOG = {
-      standard:  { id: 'standard',  name: 'Выстрел 1×1', radius: 0, shape: 'single', unlocked: true },
-      bomb_3x3:  { id: 'bomb_3x3',  name: 'Бомба 3×3',   radius: 1, shape: 'square', unlocked: true },
-      cross_5:   { id: 'cross_5',   name: 'Крест',       radius: 2, shape: 'cross',  unlocked: true },
-      heavy_5x5: { id: 'heavy_5x5', name: 'Тяжёлая 5×5', radius: 2, shape: 'square', unlocked: true }
+      standard:  { id: 'standard',  name: 'Выстрел 1×1', radius: 0, shape: 'single' },
+      bomb_3x3:  { id: 'bomb_3x3',  name: 'Бомба 3×3',   radius: 1, shape: 'square' },
+      cross_5:   { id: 'cross_5',   name: 'Крест',       radius: 2, shape: 'cross' },
+      heavy_5x5: { id: 'heavy_5x5', name: 'Тяжёлая 5×5', radius: 2, shape: 'square' }
     };
+
+    const nameInput = document.getElementById('playerNameInput');
+    nameInput.value = (() => { try { return localStorage.getItem('sea_battle_name') || 'Игрок'; } catch { return 'Игрок'; } })();
+    function getPlayerName() { return (nameInput.value || '').trim() || 'Игрок'; }
 
     const state = {
-      screen: 'menu',
-      mode: 'bot',
-      rule: 'classic',
-      horizontal: true,
-      selectedLen: 4,
-      myData: null,
-      enemyData: null,
-      enemyName: 'Капитан Джек',
-      activeTurn: 'me',
-      gameOver: false,
-      busy: false,
-      botQueue: [],
-      selectedWeapon: 'standard',
-      lastShotMy: null,
-      lastShotEnemy: null,
-      roomCode: null,
-      myRole: null,
-      myReady: false,
-      enemyReady: false,
-      lastShotSeq: 0,
-      lastChatSeq: 0
+      screen: 'menu', mode: 'bot', rule: 'classic', horizontal: true, selectedLen: 4,
+      myData: null, enemyData: null, enemyName: 'Капитан Джек', activeTurn: 'me',
+      gameOver: false, busy: false, botQueue: [], selectedWeapon: 'standard',
+      lastShotMy: null, lastShotEnemy: null, roomCode: null, myRole: null,
+      myReady: false, enemyReady: false, lastShotSeq: 0, lastChatSeq: 0
     };
 
-    function createEmptyBoard() {
-      return Array.from({ length: SIZE }, () => Array(SIZE).fill(0));
-    }
-
+    function createEmptyBoard() { return Array.from({ length: SIZE }, () => Array(SIZE).fill(0)); }
     function createPlayerData() {
       return {
-        board: createEmptyBoard(),
-        ships: [],
-        remaining: { 4: 1, 3: 2, 2: 3, 1: 4 },
-        hitsScored: 0,
-        bombs: 2,
-        arsenal: {
-          bomb_3x3: 2,
-          cross_5: 1,
-          heavy_5x5: 1
-        }
+        board: createEmptyBoard(), ships: [], remaining: { 4: 1, 3: 2, 2: 3, 1: 4 },
+        hitsScored: 0, bombs: 2, arsenal: { bomb_3x3: 2, cross_5: 1, heavy_5x5: 1 }
       };
     }
 
-    function getWeaponStock(playerData, weaponId) {
-      if (weaponId === 'standard') return Infinity;
-      if (!playerData || !playerData.arsenal) return 0;
-      return playerData.arsenal[weaponId] || 0;
-    }
-
-    function getWeaponOffsets(weaponId, r, c) {
-      const def = WEAPON_CATALOG[weaponId] || WEAPON_CATALOG.standard;
-      if (weaponId === 'standard') return [[r, c]];
-      const coords = [];
-      for (let dr = -def.radius; dr <= def.radius; dr++) {
-        for (let dc = -def.radius; dc <= def.radius; dc++) {
-          if (def.shape === 'cross' && dr !== 0 && dc !== 0) continue;
-          const nr = r + dr;
-          const nc = c + dc;
-          if (nr >= 0 && nr < SIZE && nc >= 0 && nc < SIZE) {
-            coords.push([nr, nc]);
-          }
-        }
-      }
-      return coords;
-    }
-
     function getShipCells(r, c, len, horiz) {
-      const cells = [];
-      for (let i = 0; i < len; i++) {
-        cells.push(horiz ? [r, c + i] : [r + i, c]);
-      }
-      return cells;
+      return Array.from({ length: len }, (_, i) => horiz ? [r, c + i] : [r + i, c]);
     }
-
     function canPlaceShip(board, cells) {
       for (const [r, c] of cells) {
         if (r < 0 || r >= SIZE || c < 0 || c >= SIZE) return false;
-        for (let dr = -1; dr <= 1; dr++) {
-          for (let dc = -1; dc <= 1; dc++) {
-            const nr = r + dr;
-            const nc = c + dc;
-            if (nr >= 0 && nr < SIZE && nc >= 0 && nc < SIZE && board[nr][nc] === 1) {
-              return false;
-            }
-          }
+        for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+          const nr = r + dr, nc = c + dc;
+          if (nr >= 0 && nr < SIZE && nc >= 0 && nc < SIZE && board[nr][nc] === 1) return false;
         }
       }
       return true;
     }
-
     function autoPlaceFleet(pData) {
-      pData.board = createEmptyBoard();
-      pData.ships = [];
-      pData.remaining = { 4: 0, 3: 0, 2: 0, 1: 0 };
-
+      pData.board = createEmptyBoard(); pData.ships = []; pData.remaining = { 4: 0, 3: 0, 2: 0, 1: 0 };
       for (const len of FLEET_DEF) {
-        let placed = false;
-        let guard = 0;
-        while (!placed && guard < 1000) {
-          guard++;
-          const horiz = Math.random() < 0.5;
-          const r = Math.floor(Math.random() * SIZE);
-          const c = Math.floor(Math.random() * SIZE);
+        let placed = false, g = 0;
+        while (!placed && g++ < 1000) {
+          const horiz = Math.random() < 0.5, r = Math.floor(Math.random() * SIZE), c = Math.floor(Math.random() * SIZE);
           const cells = getShipCells(r, c, len, horiz);
           if (canPlaceShip(pData.board, cells)) {
             cells.forEach(([cr, cc]) => (pData.board[cr][cc] = 1));
@@ -1596,155 +879,43 @@
         }
       }
     }
-
-    function saveFleetLayoutToStorage() {
-      try {
-        const payload = {
-          board: state.myData.board,
-          ships: state.myData.ships,
-          remaining: state.myData.remaining
-        };
-        localStorage.setItem('sea_battle_fleet_layout', JSON.stringify(payload));
-        document.getElementById('orientBadge').textContent = 'Расстановка сохранена в браузере.';
-        sfx.click();
-      } catch {
-        document.getElementById('orientBadge').textContent = 'Не удалось сохранить расстановку.';
-      }
-    }
-
-    function loadFleetLayoutFromStorage() {
-      try {
-        const raw = localStorage.getItem('sea_battle_fleet_layout');
-        if (!raw) {
-          document.getElementById('orientBadge').textContent = 'Сохранённой расстановки пока нет.';
-          return;
-        }
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed.board) || parsed.board.length !== SIZE) return;
-        state.myData.board = parsed.board;
-        state.myData.ships = Array.isArray(parsed.ships) ? parsed.ships : [];
-        state.myData.remaining = parsed.remaining || { 4: 0, 3: 0, 2: 0, 1: 0 };
-        selectNextAvailableLen(state.myData);
-        sfx.click();
-        renderSetup();
-        document.getElementById('orientBadge').textContent = 'Расстановка загружена.';
-      } catch {
-        document.getElementById('orientBadge').textContent = 'Ошибка чтения расстановки.';
-      }
-    }
-
-    function getShipSegmentClass(ship, r, c) {
-      if (ship.len === 1) return 'h-single';
-      const idx = ship.cells.findIndex(([sr, sc]) => sr === r && sc === c);
-      if (ship.horiz) {
-        if (idx === 0) return 'h-start';
-        if (idx === ship.len - 1) return 'h-end';
-        return 'h-mid';
-      } else {
-        if (idx === 0) return 'v-start';
-        if (idx === ship.len - 1) return 'v-end';
-        return 'v-mid';
-      }
-    }
-
-    function findShipAt(ships, r, c) {
-      return ships.find(s => s.cells.some(([sr, sc]) => sr === r && sc === c)) || null;
-    }
-
-    function countAliveShips(playerData) {
-      return playerData.ships.filter(s => !s.sunk).length;
-    }
-
+    function findShipAt(ships, r, c) { return (ships || []).find(s => s.cells.some(([sr, sc]) => sr === r && sc === c)) || null; }
+    function countAliveShips(pData) { return (pData.ships || []).filter(s => !s.sunk).length; }
     function markAroundSunk(board, ship) {
-      for (const [r, c] of ship.cells) {
-        for (let dr = -1; dr <= 1; dr++) {
-          for (let dc = -1; dc <= 1; dc++) {
-            const nr = r + dr;
-            const nc = c + dc;
-            if (nr >= 0 && nr < SIZE && nc >= 0 && nc < SIZE && board[nr][nc] === 0) {
-              board[nr][nc] = 2;
-            }
-          }
-        }
+      for (const [r, c] of ship.cells) for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+        const nr = r + dr, nc = c + dc;
+        if (nr >= 0 && nr < SIZE && nc >= 0 && nc < SIZE && board[nr][nc] === 0) board[nr][nc] = 2;
       }
     }
 
-    // ==================== ОТРИСОВКА СЕТКИ ====================
     function buildGridDOM(container, playerData, showShips, onClick, onHover, onLeave, lastShotCoord = null) {
       container.innerHTML = '';
-
-      const corner = document.createElement('div');
-      corner.className = 'coord-cell';
-      container.appendChild(corner);
-
+      container.appendChild(Object.assign(document.createElement('div'), { className: 'coord-cell' }));
       for (let c = 1; c <= SIZE; c++) {
-        const num = document.createElement('div');
-        num.className = 'coord-cell';
-        num.textContent = c;
-        container.appendChild(num);
+        const n = document.createElement('div'); n.className = 'coord-cell'; n.textContent = c; container.appendChild(n);
       }
-
       for (let r = 0; r < SIZE; r++) {
-        const letter = document.createElement('div');
-        letter.className = 'coord-cell';
-        letter.style.gridColumn = '1';
-        letter.style.gridRow = String(r + 2);
-        letter.textContent = LETTERS[r];
-        container.appendChild(letter);
+        const l = document.createElement('div'); l.className = 'coord-cell'; l.style.gridColumn = '1'; l.style.gridRow = String(r + 2); l.textContent = LETTERS[r]; container.appendChild(l);
       }
-
-      const frame = document.createElement('div');
-      frame.className = 'board-frame';
+      const frame = document.createElement('div'); frame.className = 'board-frame';
       if (onLeave) frame.addEventListener('mouseleave', onLeave);
-
-      for (let r = 0; r < SIZE; r++) {
-        for (let c = 0; c < SIZE; c++) {
-          const cell = document.createElement('div');
-          cell.className = 'cell';
-          cell.dataset.r = r;
-          cell.dataset.c = c;
-
-          if (lastShotCoord && lastShotCoord[0] === r && lastShotCoord[1] === c) {
-            cell.classList.add('last-shot');
-          }
-
-          const val = playerData.board[r][c];
-          const ship = findShipAt(playerData.ships, r, c);
-
-          if ((showShips && ship) || val === 4) {
-            if (ship) {
-              cell.classList.add('ship-part');
-              const seg = document.createElement('div');
-              seg.className = 'ship-seg ' + getShipSegmentClass(ship, r, c);
-              cell.appendChild(seg);
-            }
-          }
-
-          if (val === 2) {
-            const dot = document.createElement('div');
-            dot.className = 'mark-miss';
-            cell.appendChild(dot);
-          } else if (val === 3) {
-            const hit = document.createElement('div');
-            hit.className = 'mark-hit';
-            cell.appendChild(hit);
-          } else if (val === 4) {
-            cell.classList.add('sunk');
-            const hit = document.createElement('div');
-            hit.className = 'mark-hit';
-            cell.appendChild(hit);
-          }
-
-          if (onClick) cell.addEventListener('click', () => onClick(r, c));
-          if (onHover) cell.addEventListener('mouseenter', () => onHover(r, c));
-          frame.appendChild(cell);
+      for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++) {
+        const cell = document.createElement('div'); cell.className = 'cell'; cell.dataset.r = r; cell.dataset.c = c;
+        if (lastShotCoord && lastShotCoord[0] === r && lastShotCoord[1] === c) cell.classList.add('last-shot');
+        const val = playerData.board[r][c], ship = findShipAt(playerData.ships, r, c);
+        if ((showShips && ship) || val === 4) {
+          if (ship) { cell.classList.add('ship-part'); const seg = document.createElement('div'); seg.className = 'ship-seg h-single'; cell.appendChild(seg); }
         }
+        if (val === 2) cell.appendChild(Object.assign(document.createElement('div'), { className: 'mark-miss' }));
+        else if (val === 3) cell.appendChild(Object.assign(document.createElement('div'), { className: 'mark-hit' }));
+        else if (val === 4) { cell.classList.add('sunk'); cell.appendChild(Object.assign(document.createElement('div'), { className: 'mark-hit' })); }
+        if (onClick) cell.addEventListener('click', () => onClick(r, c));
+        if (onHover) cell.addEventListener('mouseenter', () => onHover(r, c));
+        frame.appendChild(cell);
       }
-
       container.appendChild(frame);
     }
 
-    // ==================== ЭКРАНЫ ====================
     function showScreen(name) {
       state.screen = name;
       document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
@@ -1753,19 +924,12 @@
     }
 
     function detachRoomListener() {
-      if (roomUnsub) {
-        roomUnsub();
-        roomUnsub = null;
-      }
+      if (roomRefActive && roomListenerActive) off(roomRefActive, 'value', roomListenerActive);
+      roomRefActive = null; roomListenerActive = null;
     }
 
     function goHome() {
-      sfx.click();
-      detachRoomListener();
-      state.roomCode = null;
-      state.myRole = null;
-      state.myReady = false;
-      state.enemyReady = false;
+      detachRoomListener(); state.roomCode = null; state.myRole = null;
       document.getElementById('endModal').classList.remove('active');
       document.getElementById('createdRoomArea').style.display = 'none';
       document.getElementById('lobbyStatus').textContent = '';
@@ -1773,60 +937,27 @@
       showScreen('menu');
     }
 
-    // ==================== ОНЛАЙН-ЛОББИ ====================
-    function setLobbyStatus(msg) {
-      document.getElementById('lobbyStatus').textContent = msg;
-      if (msg) document.getElementById('lobbyError').textContent = '';
-    }
-
-    function setLobbyError(msg) {
-      document.getElementById('lobbyError').textContent = msg;
-    }
+    function setLobbyStatus(msg) { document.getElementById('lobbyStatus').textContent = msg; if (msg) document.getElementById('lobbyError').textContent = ''; }
+    function setLobbyError(msg) { document.getElementById('lobbyError').textContent = msg; document.getElementById('lobbyStatus').textContent = ''; }
 
     async function createOnlineRoom() {
       try {
-        sfx.click();
         setLobbyError('');
-        setLobbyStatus('Создаём комнату...');
+        setLobbyStatus('Подключаемся к Firebase...');
         await ensureFirebase();
-
+        setLobbyStatus('Создаём комнату...');
         const code = generateRoomCode();
-        const ref = roomDocRef(code);
+        const rRef = getRoomRef(code);
+        await withTimeout(set(rRef, {
+          status: 'waiting', rule: state.rule, turn: 'host', winner: null,
+          host: { uid: currentUser.uid, name: getPlayerName(), ready: false, board: createEmptyBoard(), ships: [], hitsScored: 0, bombs: 2, arsenal: { bomb_3x3: 2, cross_5: 1, heavy_5x5: 1 } },
+          guest: null, shotSeq: 0, lastShotKind: '', lastShotBy: '', lastShotText: '', chatSeq: 0, lastChatText: ''
+        }), 10000, 'Создание комнаты');
 
-        await setDoc(ref, {
-          status: 'waiting',
-          rule: state.rule,
-          turn: 'host',
-          winner: null,
-          host: {
-            uid: currentUser.uid,
-            name: getPlayerName(),
-            ready: false,
-            board: '',
-            ships: [],
-            hitsScored: 0,
-            bombs: 2,
-            arsenal: { bomb_3x3: 2, cross_5: 1, heavy_5x5: 1 }
-          },
-          guest: null,
-          shotSeq: 0,
-          lastShotKind: '',
-          lastShotBy: '',
-          lastShotText: '',
-          chatSeq: 0,
-          lastChatText: ''
-        });
-
-        state.mode = 'online';
-        state.roomCode = code;
-        state.myRole = 'host';
-        state.myReady = false;
-        state.enemyReady = false;
-
+        state.mode = 'online'; state.roomCode = code; state.myRole = 'host';
         document.getElementById('createdRoomCode').textContent = code;
         document.getElementById('createdRoomArea').style.display = 'block';
         setLobbyStatus('Комната создана! Ждём, пока сын введёт код...');
-
         subscribeToRoom(code);
       } catch (err) {
         setLobbyError(err.message || 'Не удалось создать комнату.');
@@ -1835,51 +966,23 @@
 
     async function joinOnlineRoom() {
       try {
-        sfx.click();
         const joinEl = document.getElementById('joinCodeInput');
         const code = normalizeNumericCode(joinEl.value);
         joinEl.value = code;
-        if (code.length !== 5) {
-          setLobbyError('Введи ровно 5 цифр кода комнаты (например, 48291).');
-          return;
-        }
-        setLobbyError('');
-        setLobbyStatus('Подключаемся к комнате...');
+        if (code.length !== 5) { setLobbyError('Введи ровно 5 цифр кода комнаты.'); return; }
+        setLobbyError(''); setLobbyStatus('Подключаемся...');
         await ensureFirebase();
+        const rRef = getRoomRef(code);
+        const snap = await withTimeout(get(rRef), 10000, 'Поиск комнаты');
+        if (!snap.exists()) { setLobbyError('Комната с таким кодом не найдена.'); return; }
+        const data = snap.val();
+        if (data.guest && data.guest.uid !== currentUser.uid) { setLobbyError('В этой комнате уже два игрока.'); return; }
 
-        const ref = roomDocRef(code);
-        const snap = await getDoc(ref);
-        if (!snap.exists()) {
-          setLobbyError('Комната с таким кодом не найдена.');
-          return;
-        }
-        const data = snap.data();
-        if (data.guest && data.guest.uid !== currentUser.uid) {
-          setLobbyError('В этой комнате уже два игрока.');
-          return;
-        }
-
-        state.mode = 'online';
-        state.rule = data.rule || 'classic';
-        state.roomCode = code;
-        state.myRole = 'guest';
-        state.myReady = false;
-        state.enemyReady = false;
-
-        await updateDoc(ref, {
+        state.mode = 'online'; state.rule = data.rule || 'classic'; state.roomCode = code; state.myRole = 'guest';
+        await withTimeout(update(rRef, {
           status: 'setup',
-          guest: {
-            uid: currentUser.uid,
-            name: getPlayerName(),
-            ready: false,
-            board: '',
-            ships: [],
-            hitsScored: 0,
-            bombs: 2,
-            arsenal: { bomb_3x3: 2, cross_5: 1, heavy_5x5: 1 }
-          }
-        });
-
+          guest: { uid: currentUser.uid, name: getPlayerName(), ready: false, board: createEmptyBoard(), ships: [], hitsScored: 0, bombs: 2, arsenal: { bomb_3x3: 2, cross_5: 1, heavy_5x5: 1 } }
+        }), 10000, 'Вход в комнату');
         subscribeToRoom(code);
       } catch (err) {
         setLobbyError(err.message || 'Не удалось подключиться.');
@@ -1888,275 +991,86 @@
 
     function subscribeToRoom(code) {
       detachRoomListener();
-      const ref = roomDocRef(code);
-      roomUnsub = onSnapshot(ref, (snap) => {
-        if (!snap.exists()) return;
-        handleRoomSnapshot(snap.data());
-      }, () => {
-        setLobbyError('Потеряно соединение с комнатой.');
-      });
+      const rRef = getRoomRef(code);
+      const cb = (snap) => { if (snap.exists()) handleRoomSnapshot(snap.val()); };
+      roomRefActive = rRef; roomListenerActive = cb;
+      onValue(rRef, cb);
     }
 
     function handleRoomSnapshot(data) {
-      const meKey = state.myRole;
-      const oppKey = meKey === 'host' ? 'guest' : 'host';
-      const me = data[meKey];
-      const opp = data[oppKey];
-
+      const meKey = state.myRole, oppKey = meKey === 'host' ? 'guest' : 'host';
+      const me = data[meKey], opp = data[oppKey];
       if (data.rule) state.rule = data.rule;
       state.enemyName = opp?.name || 'Соперник';
-
-      if (data.status === 'setup' && state.screen === 'menu') {
-        startSetup('online');
-      }
-
+      if (data.status === 'setup' && state.screen === 'menu') startSetup('online');
       if (state.screen === 'setup' && data.status === 'setup') {
-        state.myReady = Boolean(me?.ready);
-        state.enemyReady = Boolean(opp?.ready);
+        state.myReady = Boolean(me?.ready); state.enemyReady = Boolean(opp?.ready);
         const badge = document.getElementById('waitingReadyBadge');
         badge.classList.toggle('active', state.myReady);
-        if (state.myReady) {
-          document.getElementById('startBattleBtn').disabled = true;
-          badge.textContent = state.enemyReady
-            ? 'Оба готовы! Начинаем бой...'
-            : `Твой флот готов! Ждём, пока ${state.enemyName} расставит корабли...`;
-        }
+        if (state.myReady) badge.textContent = state.enemyReady ? 'Оба готовы! Начинаем...' : `Ждём, пока ${state.enemyName} расставит корабли...`;
       }
-
       if (data.status === 'playing' && (state.screen === 'setup' || state.screen === 'menu')) {
-        syncOnlineBoardsFromData(me, opp, data);
-        enterBattleScreen();
+        syncOnlineBoardsFromData(me, opp, data); enterBattleScreen();
       }
-
       if ((data.status === 'playing' || data.status === 'finished') && state.screen === 'battle') {
-        if (data.chatSeq && data.chatSeq !== state.lastChatSeq && data.lastChatText) {
-          state.lastChatSeq = data.chatSeq;
-          const toast = document.getElementById('chatToast');
-          if (toast) toast.textContent = data.lastChatText;
-        }
-
-        if (data.shotSeq && data.shotSeq !== state.lastShotSeq) {
-          state.lastShotSeq = data.shotSeq;
-          if (data.lastShotKind === 'sunk') {
-            sfx.sunk();
-            triggerBoardShake(data.lastShotBy === state.myRole ? 'rightBattleGrid' : 'leftBattleGrid');
-          } else if (data.lastShotKind === 'hit') {
-            sfx.hit();
-          } else if (data.lastShotKind === 'miss') {
-            sfx.miss();
-          }
-        }
-
-        syncOnlineBoardsFromData(me, opp, data);
-        renderBattle();
-
+        syncOnlineBoardsFromData(me, opp, data); renderBattle();
         if (data.status === 'finished' && !state.gameOver) {
           state.gameOver = true;
-          sfx.win();
           const iWon = data.winner === state.myRole;
           document.getElementById('endModalTitle').textContent = iWon ? 'Победа! 🎉' : 'Поражение';
-          document.getElementById('endModalText').textContent = iWon
-            ? `Ты потопил весь флот (${state.enemyName})!`
-            : `${state.enemyName} потопил твой флот. Реванш?`;
+          document.getElementById('endModalText').textContent = iWon ? 'Ты потопил весь флот!' : 'Соперник победил.';
           document.getElementById('endModal').classList.add('active');
         }
       }
     }
 
     function syncOnlineBoardsFromData(me, opp, data) {
-      if (me) {
-        state.myData.board = deserializeBoard(me.board);
-        state.myData.ships = me.ships || [];
-        state.myData.hitsScored = me.hitsScored || 0;
-        const meBombs = typeof me.bombs === 'number' ? me.bombs : 2;
-        state.myData.bombs = meBombs;
-        state.myData.arsenal = Object.assign({ bomb_3x3: meBombs, cross_5: 1, heavy_5x5: 1 }, me.arsenal || {});
-      }
-      if (opp) {
-        state.enemyData.board = deserializeBoard(opp.board);
-        state.enemyData.ships = opp.ships || [];
-        state.enemyData.hitsScored = opp.hitsScored || 0;
-        const oppBombs = typeof opp.bombs === 'number' ? opp.bombs : 2;
-        state.enemyData.bombs = oppBombs;
-        state.enemyData.arsenal = Object.assign({ bomb_3x3: oppBombs, cross_5: 1, heavy_5x5: 1 }, opp.arsenal || {});
-      }
+      if (me) { state.myData.board = me.board || createEmptyBoard(); state.myData.ships = me.ships || []; state.myData.hitsScored = me.hitsScored || 0; }
+      if (opp) { state.enemyData.board = opp.board || createEmptyBoard(); state.enemyData.ships = opp.ships || []; state.enemyData.hitsScored = opp.hitsScored || 0; }
       state.activeTurn = data.turn === state.myRole ? 'me' : 'enemy';
       state.busy = false;
-
-      document.getElementById('battleStatus').textContent = data.lastShotText
-        ? data.lastShotText
-        : (state.activeTurn === 'me'
-          ? 'Твой ход! Стреляй по правому полю.'
-          : `Ход соперника (${state.enemyName})...`);
+      document.getElementById('battleStatus').textContent = data.lastShotText || (state.activeTurn === 'me' ? 'Твой ход!' : 'Ход соперника...');
     }
 
-    // ==================== РАССТАНОВКА ====================
     function startSetup(mode) {
-      state.mode = mode;
-      state.horizontal = true;
-      state.selectedLen = 4;
-      state.myData = createPlayerData();
-      state.enemyData = createPlayerData();
-      state.gameOver = false;
-      state.busy = false;
-      state.botQueue = [];
-      state.selectedWeapon = 'standard';
-      state.lastShotMy = null;
-      state.lastShotEnemy = null;
-      state.myReady = false;
-      state.lastShotSeq = 0;
-      state.lastChatSeq = 0;
-
-      document.getElementById('waitingReadyBadge').classList.remove('active');
-      document.getElementById('chatToast').textContent = '';
-      renderSetup();
-      showScreen('setup');
+      state.mode = mode; state.horizontal = true; state.selectedLen = 4;
+      state.myData = createPlayerData(); state.enemyData = createPlayerData();
+      state.gameOver = false; state.busy = false; state.myReady = false;
+      renderSetup(); showScreen('setup');
     }
 
     function selectNextAvailableLen(pData) {
-      for (const len of [4, 3, 2, 1]) {
-        if (pData.remaining[len] > 0) {
-          state.selectedLen = len;
-          return;
-        }
-      }
+      for (const len of [4, 3, 2, 1]) if (pData.remaining[len] > 0) { state.selectedLen = len; return; }
       state.selectedLen = 0;
-    }
-
-    function createMiniShipSVG(len) {
-      const w = len * 26 + 8;
-      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      svg.setAttribute('width', String(w));
-      svg.setAttribute('height', '24');
-      svg.setAttribute('viewBox', `0 0 ${w} 24`);
-
-      const body = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      body.setAttribute('d', `M6,4 L${w - 14},4 Q${w - 2},12 ${w - 14},20 L6,20 Q2,12 6,4 Z`);
-      body.setAttribute('fill', '#eef0ff');
-      body.setAttribute('stroke', '#3c36b0');
-      body.setAttribute('stroke-width', '2.2');
-      svg.appendChild(body);
-
-      for (let i = 1; i < len; i++) {
-        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-        line.setAttribute('x1', String(i * 25));
-        line.setAttribute('y1', '5');
-        line.setAttribute('x2', String(i * 25));
-        line.setAttribute('y2', '19');
-        line.setAttribute('stroke', '#3c36b0');
-        line.setAttribute('stroke-width', '1.5');
-        line.setAttribute('stroke-dasharray', '3 2');
-        svg.appendChild(line);
-      }
-
-      const turret = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      turret.setAttribute('cx', String(Math.max(12, w / 2 - 4)));
-      turret.setAttribute('cy', '12');
-      turret.setAttribute('r', '3.5');
-      turret.setAttribute('fill', 'none');
-      turret.setAttribute('stroke', '#3c36b0');
-      turret.setAttribute('stroke-width', '1.8');
-      svg.appendChild(turret);
-
-      return svg;
-    }
-
-    function clearHoverPreview() {
-      document.querySelectorAll('#setupGridWrap .cell').forEach(el => {
-        el.classList.remove('preview-ok', 'preview-bad');
-      });
-    }
-
-    function showHoverPreview(r, c) {
-      if (state.myReady) return;
-      clearHoverPreview();
-      if (state.selectedLen <= 0 || state.myData.remaining[state.selectedLen] <= 0) return;
-
-      const cells = getShipCells(r, c, state.selectedLen, state.horizontal);
-      const cls = canPlaceShip(state.myData.board, cells) ? 'preview-ok' : 'preview-bad';
-
-      cells.forEach(([cr, cc]) => {
-        if (cr >= 0 && cr < SIZE && cc >= 0 && cc < SIZE) {
-          const el = document.querySelector(`#setupGridWrap .cell[data-r="${cr}"][data-c="${cc}"]`);
-          if (el) el.classList.add(cls);
-        }
-      });
     }
 
     function handleSetupCellClick(r, c) {
       if (state.myReady) return;
-      const pData = state.myData;
-      const existing = findShipAt(pData.ships, r, c);
-
+      const pData = state.myData, existing = findShipAt(pData.ships, r, c);
       if (existing) {
-        sfx.click();
         existing.cells.forEach(([sr, sc]) => (pData.board[sr][sc] = 0));
-        pData.ships = pData.ships.filter(s => s !== existing);
-        pData.remaining[existing.len]++;
-        state.selectedLen = existing.len;
-        renderSetup();
-        return;
+        pData.ships = pData.ships.filter(s => s !== existing); pData.remaining[existing.len]++; state.selectedLen = existing.len;
+        renderSetup(); return;
       }
-
       if (state.selectedLen <= 0 || pData.remaining[state.selectedLen] <= 0) return;
-
       const cells = getShipCells(r, c, state.selectedLen, state.horizontal);
       if (!canPlaceShip(pData.board, cells)) return;
-
-      sfx.click();
       cells.forEach(([cr, cc]) => (pData.board[cr][cc] = 1));
       pData.ships.push({ cells, len: state.selectedLen, horiz: state.horizontal, sunk: false });
-      pData.remaining[state.selectedLen]--;
-      selectNextAvailableLen(pData);
-      renderSetup();
+      pData.remaining[state.selectedLen]--; selectNextAvailableLen(pData); renderSetup();
     }
 
     function renderSetup() {
       const pData = state.myData;
-      document.getElementById('setupBanner').textContent = state.mode === 'online'
-        ? `Расстановка кораблей — Комната ${state.roomCode}`
-        : 'Расстановка кораблей';
-
-      const totalPlaced = pData.ships.length;
-      document.getElementById('fleetLeftCount').textContent = `${totalPlaced}/10`;
-      document.getElementById('startBattleBtn').disabled = totalPlaced !== 10 || state.myReady;
-      document.getElementById('orientBadge').textContent =
-        `Ориентация: ${state.horizontal ? 'горизонтально' : 'вертикально'} (клавиша R или пробел)`;
-
-      buildGridDOM(
-        document.getElementById('setupGridWrap'),
-        pData,
-        true,
-        handleSetupCellClick,
-        showHoverPreview,
-        clearHoverPreview
-      );
-
-      const list = document.getElementById('fleetList');
-      list.innerHTML = '';
+      document.getElementById('fleetLeftCount').textContent = `${pData.ships.length}/10`;
+      document.getElementById('startBattleBtn').disabled = pData.ships.length !== 10 || state.myReady;
+      buildGridDOM(document.getElementById('setupGridWrap'), pData, true, handleSetupCellClick);
+      const list = document.getElementById('fleetList'); list.innerHTML = '';
       [4, 3, 2, 1].forEach(len => {
         const count = pData.remaining[len];
-        const row = document.createElement('div');
-        row.className = 'fleet-row';
-        if (count === 0) row.classList.add('empty');
-        if (state.selectedLen === len && count > 0) row.classList.add('selected');
-
-        const svgWrap = document.createElement('div');
-        svgWrap.appendChild(createMiniShipSVG(len));
-
-        const countEl = document.createElement('div');
-        countEl.className = 'fleet-count';
-        countEl.textContent = `×${count}`;
-
-        row.appendChild(svgWrap);
-        row.appendChild(countEl);
-        row.addEventListener('click', () => {
-          if (count > 0 && !state.myReady) {
-            sfx.click();
-            state.selectedLen = len;
-            renderSetup();
-          }
-        });
+        const row = document.createElement('div'); row.className = 'fleet-row' + (count === 0 ? ' empty' : '') + (state.selectedLen === len && count > 0 ? ' selected' : '');
+        row.innerHTML = `<span>Корабль ${len}</span><span class="fleet-count">×${count}</span>`;
+        row.addEventListener('click', () => { if (count > 0 && !state.myReady) { state.selectedLen = len; renderSetup(); } });
         list.appendChild(row);
       });
     }
@@ -2164,546 +1078,98 @@
     function enterBattleScreen() {
       document.getElementById('leftPlayerName').textContent = getPlayerName();
       document.getElementById('rightPlayerName').textContent = state.enemyName;
-      document.getElementById('leftBoardLabel').textContent = `Флот: ${getPlayerName()}`;
-      document.getElementById('rightBoardLabel').textContent = `Враг: ${state.enemyName}`;
-
-      const pill = document.getElementById('roomPill');
-      if (state.mode === 'online' && state.roomCode) {
-        pill.textContent = `Код: ${state.roomCode}`;
-        pill.classList.add('visible');
-      } else {
-        pill.classList.remove('visible');
-      }
-
-      showScreen('battle');
-      renderBattle();
+      document.getElementById('roomPill').classList.toggle('visible', state.mode === 'online');
+      document.getElementById('roomPill').textContent = `Код: ${state.roomCode}`;
+      showScreen('battle'); renderBattle();
     }
 
     async function confirmFleetReady() {
       if (state.myData.ships.length !== 10) return;
-      sfx.click();
-
-      if (state.mode === 'bot') {
-        state.enemyName = 'Капитан Джек';
-        autoPlaceFleet(state.enemyData);
-        state.activeTurn = 'me';
-        state.gameOver = false;
-        state.busy = false;
-        document.getElementById('battleStatus').textContent = 'Твой ход! Стреляй по правому полю.';
-        enterBattleScreen();
-        return;
-      }
-
-      // Онлайн
-      state.myReady = true;
-      document.getElementById('startBattleBtn').disabled = true;
-      const badge = document.getElementById('waitingReadyBadge');
-      badge.classList.add('active');
-      badge.textContent = 'Отправляем флот...';
-
-      const ref = roomDocRef(state.roomCode);
-      const snap = await getDoc(ref);
-      const data = snap.data();
-      const meKey = state.myRole;
-      const oppKey = meKey === 'host' ? 'guest' : 'host';
-      const oppReady = Boolean(data?.[oppKey]?.ready);
-
-      await updateDoc(ref, {
-        [`${meKey}.ready`]: true,
-        [`${meKey}.board`]: serializeBoard(state.myData.board),
-        [`${meKey}.ships`]: state.myData.ships,
-        [`${meKey}.hitsScored`]: 0,
-        [`${meKey}.bombs`]: 2,
-        [`${meKey}.arsenal`]: { bomb_3x3: 2, cross_5: 1, heavy_5x5: 1 },
-        status: oppReady ? 'playing' : 'setup',
-        turn: 'host'
-      });
-    }
-
-    // ==================== БОЙ ====================
-    function triggerBoardShake(gridId) {
-      const frame = document.querySelector(`#${gridId} .board-frame`);
-      if (!frame) return;
-      frame.classList.remove('shake');
-      void frame.offsetWidth;
-      frame.classList.add('shake');
-    }
-
-    function clearBattlePreview() {
-      document.querySelectorAll('#rightBattleGrid .cell').forEach(el => {
-        el.classList.remove('aoe-preview', 'aoe-center');
-      });
-    }
-
-    function showBattlePreview(r, c) {
-      clearBattlePreview();
-      if (state.gameOver || state.busy || state.activeTurn !== 'me') return;
-      if (state.rule !== 'extended' || state.selectedWeapon === 'standard') return;
-      const coords = getWeaponOffsets(state.selectedWeapon, r, c);
-      for (const [nr, nc] of coords) {
-        const el = document.querySelector(`#rightBattleGrid .cell[data-r="${nr}"][data-c="${nc}"]`);
-        if (el) el.classList.add(nr === r && nc === c ? 'aoe-center' : 'aoe-preview');
-      }
-    }
-
-    function renderArsenalDrawer() {
-      const drawer = document.getElementById('arsenalDrawer');
-      if (!drawer) return;
-      drawer.innerHTML = '';
-      Object.values(WEAPON_CATALOG).forEach(w => {
-        if (w.id === 'standard') return;
-        const count = getWeaponStock(state.myData, w.id);
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'weapon-chip';
-        if (state.selectedWeapon === w.id) btn.classList.add('selected');
-        if (count <= 0) btn.classList.add('locked');
-        btn.textContent = `${w.name} (${count})`;
-        btn.disabled = count <= 0 || state.busy || state.gameOver || state.activeTurn !== 'me';
-        btn.addEventListener('click', () => {
-          if (count <= 0) return;
-          sfx.click();
-          state.selectedWeapon = state.selectedWeapon === w.id ? 'standard' : w.id;
-          renderBattle();
-        });
-        drawer.appendChild(btn);
+      if (state.mode === 'bot') { autoPlaceFleet(state.enemyData); state.activeTurn = 'me'; enterBattleScreen(); return; }
+      state.myReady = true; document.getElementById('startBattleBtn').disabled = true;
+      const rRef = getRoomRef(state.roomCode);
+      const snap = await get(rRef); const data = snap.val();
+      const meKey = state.myRole, oppKey = meKey === 'host' ? 'guest' : 'host';
+      await update(rRef, {
+        [`${meKey}/ready`]: true, [`${meKey}/board`]: state.myData.board, [`${meKey}/ships`]: state.myData.ships,
+        status: data?.[oppKey]?.ready ? 'playing' : 'setup', turn: 'host'
       });
     }
 
     function renderBattle() {
-      document.getElementById('scoreDisplay').textContent =
-        `${state.myData.hitsScored} : ${state.enemyData.hitsScored}`;
-      document.getElementById('leftShipsLeft').textContent =
-        `Кораблей: ${countAliveShips(state.myData)}`;
-      document.getElementById('rightShipsLeft').textContent =
-        `Кораблей: ${countAliveShips(state.enemyData)}`;
-
-      const quickChat = document.getElementById('quickChatBar');
-      if (quickChat) quickChat.classList.toggle('visible', state.mode === 'online' && !state.gameOver);
-
-      const bonusBar = document.getElementById('bonusBar');
-      const showBonus = state.rule === 'extended' && !state.gameOver && state.activeTurn === 'me';
-      bonusBar.classList.toggle('visible', showBonus);
-
-      const b3Count = getWeaponStock(state.myData, 'bomb_3x3');
-      document.getElementById('bombCountText').textContent = b3Count;
-
-      const stdBtn = document.getElementById('standardShotBtn');
-      const bombBtn = document.getElementById('bombBonusBtn');
-      stdBtn.classList.toggle('active', state.selectedWeapon === 'standard');
-      bombBtn.disabled = b3Count <= 0 || state.busy;
-      bombBtn.classList.toggle('active', state.selectedWeapon === 'bomb_3x3');
-
-      renderArsenalDrawer();
-
-      const arrow = document.getElementById('turnArrow');
-      const arrowLabel = document.getElementById('turnArrowLabel');
-      const leftSide = document.getElementById('leftBoardSide');
-      const rightSide = document.getElementById('rightBoardSide');
-
-      if (state.activeTurn === 'me') {
-        arrow.classList.remove('left');
-        arrow.classList.add('right');
-        arrowLabel.textContent = 'Твой ход';
-        rightSide.classList.add('active-target');
-        leftSide.classList.remove('active-target');
-      } else {
-        arrow.classList.remove('right');
-        arrow.classList.add('left');
-        arrowLabel.textContent = state.mode === 'bot' ? 'Ход бота' : 'Ход врага';
-        leftSide.classList.add('active-target');
-        rightSide.classList.remove('active-target');
-      }
-
-      buildGridDOM(
-        document.getElementById('leftBattleGrid'),
-        state.myData,
-        true,
-        null,
-        null,
-        null,
-        state.lastShotEnemy
-      );
-
-      buildGridDOM(
-        document.getElementById('rightBattleGrid'),
-        state.enemyData,
-        state.gameOver,
-        (r, c) => handlePlayerShot(r, c),
-        (r, c) => showBattlePreview(r, c),
-        clearBattlePreview,
-        state.lastShotMy
-      );
+      document.getElementById('scoreDisplay').textContent = `${state.myData.hitsScored} : ${state.enemyData.hitsScored}`;
+      document.getElementById('leftShipsLeft').textContent = `Кораблей: ${countAliveShips(state.myData)}`;
+      document.getElementById('rightShipsLeft').textContent = `Кораблей: ${countAliveShips(state.enemyData)}`;
+      document.getElementById('quickChatBar').classList.toggle('visible', state.mode === 'online' && !state.gameOver);
+      buildGridDOM(document.getElementById('leftBattleGrid'), state.myData, true, null, null, null, state.lastShotEnemy);
+      buildGridDOM(document.getElementById('rightBattleGrid'), state.enemyData, state.gameOver, handlePlayerShot, null, null, state.lastShotMy);
     }
 
     function applyShot(attackerData, defenderData, r, c) {
       const val = defenderData.board[r][c];
-      if (val === 2 || val === 3 || val === 4) {
-        return { valid: false, hit: false, sunk: false };
-      }
-
+      if (val === 2 || val === 3 || val === 4) return { valid: false, hit: false, sunk: false };
       if (val === 1) {
-        defenderData.board[r][c] = 3;
-        attackerData.hitsScored++;
-        const ship = findShipAt(defenderData.ships, r, c);
-        let sunk = false;
+        defenderData.board[r][c] = 3; attackerData.hitsScored++;
+        const ship = findShipAt(defenderData.ships, r, c); let sunk = false;
         if (ship && ship.cells.every(([sr, sc]) => defenderData.board[sr][sc] === 3)) {
-          ship.sunk = true;
-          ship.cells.forEach(([sr, sc]) => (defenderData.board[sr][sc] = 4));
-          markAroundSunk(defenderData.board, ship);
-          sunk = true;
+          ship.sunk = true; ship.cells.forEach(([sr, sc]) => (defenderData.board[sr][sc] = 4)); markAroundSunk(defenderData.board, ship); sunk = true;
         }
         return { valid: true, hit: true, sunk };
-      } else {
-        defenderData.board[r][c] = 2;
-        return { valid: true, hit: false, sunk: false };
       }
+      defenderData.board[r][c] = 2; return { valid: true, hit: false, sunk: false };
     }
 
     async function handlePlayerShot(r, c) {
       if (state.gameOver || state.busy || state.activeTurn !== 'me') return;
-
-      let anyValid = false;
-      let anyHit = false;
-      let anySunk = false;
-      let usedBomb = false;
-      const weaponId = state.rule === 'extended' ? state.selectedWeapon : 'standard';
-
-      if (weaponId !== 'standard' && getWeaponStock(state.myData, weaponId) > 0) {
-        usedBomb = true;
-        state.myData.arsenal[weaponId] = Math.max(0, getWeaponStock(state.myData, weaponId) - 1);
-        state.myData.bombs = getWeaponStock(state.myData, 'bomb_3x3');
-        state.selectedWeapon = 'standard';
-        const coords = getWeaponOffsets(weaponId, r, c);
-        for (const [nr, nc] of coords) {
-          const res = applyShot(state.myData, state.enemyData, nr, nc);
-          if (res.valid) anyValid = true;
-          if (res.hit) anyHit = true;
-          if (res.sunk) anySunk = true;
-        }
-      } else {
-        const res = applyShot(state.myData, state.enemyData, r, c);
-        anyValid = res.valid;
-        anyHit = res.hit;
-        anySunk = res.sunk;
-      }
-
-      if (!anyValid) return;
+      const res = applyShot(state.myData, state.enemyData, r, c);
+      if (!res.valid) return;
       state.lastShotMy = [r, c];
-
-      const shotKind = anySunk ? 'sunk' : (anyHit ? 'hit' : 'miss');
-      if (shotKind === 'sunk') { sfx.sunk(); triggerBoardShake('rightBattleGrid'); }
-      else if (shotKind === 'hit') sfx.hit();
-      else sfx.miss();
-
       const enemyDead = countAliveShips(state.enemyData) === 0;
-
       if (state.mode === 'online') {
         state.busy = true;
-        const meKey = state.myRole;
-        const oppKey = meKey === 'host' ? 'guest' : 'host';
-        const nextTurn = anyHit ? meKey : oppKey;
-        const statusMsg = enemyDead
-          ? `${getPlayerName()} победил!`
-          : anySunk
-            ? `${getPlayerName()} потопил корабль!`
-            : anyHit
-              ? `${getPlayerName()} попал! Стреляет ещё...`
-              : `${getPlayerName()} промахнулся (${LETTERS[r]}${c + 1}).`;
-
-        const ref = roomDocRef(state.roomCode);
-        await updateDoc(ref, {
-          [`${oppKey}.board`]: serializeBoard(state.enemyData.board),
-          [`${oppKey}.ships`]: state.enemyData.ships,
-          [`${meKey}.hitsScored`]: state.myData.hitsScored,
-          [`${meKey}.bombs`]: state.myData.bombs,
-          [`${meKey}.arsenal`]: state.myData.arsenal,
-          turn: nextTurn,
-          status: enemyDead ? 'finished' : 'playing',
-          winner: enemyDead ? meKey : null,
-          shotSeq: Date.now(),
-          lastShotKind: shotKind,
-          lastShotBy: meKey,
-          lastShotText: statusMsg
+        const meKey = state.myRole, oppKey = meKey === 'host' ? 'guest' : 'host';
+        await update(getRoomRef(state.roomCode), {
+          [`${oppKey}/board`]: state.enemyData.board, [`${oppKey}/ships`]: state.enemyData.ships,
+          [`${meKey}/hitsScored`]: state.myData.hitsScored,
+          turn: res.hit ? meKey : oppKey, status: enemyDead ? 'finished' : 'playing', winner: enemyDead ? meKey : null,
+          lastShotText: enemyDead ? `${getPlayerName()} победил!` : (res.sunk ? 'Потопил!' : (res.hit ? 'Попал!' : 'Мимо!'))
         });
         return;
       }
-
-      if (enemyDead) {
-        state.gameOver = true;
-        sfx.win();
-        renderBattle();
-        document.getElementById('endModalTitle').textContent = 'Победа! 🎉';
-        document.getElementById('endModalText').textContent = usedBomb
-          ? 'Ты потопил весь флот Капитана Джека, применив бомбу!'
-          : 'Ты потопил весь флот Капитана Джека.';
-        document.getElementById('endModal').classList.add('active');
-        return;
-      }
-
-      if (anyHit) {
-        document.getElementById('battleStatus').textContent =
-          anySunk ? 'Потопил! Стреляй ещё раз.' : 'Попадание! Стреляй ещё раз.';
-        renderBattle();
-      } else {
-        state.activeTurn = 'enemy';
-        document.getElementById('battleStatus').textContent = 'Мимо. Ход Капитана Джека...';
-        renderBattle();
-        scheduleBotTurn();
-      }
-    }
-
-    function scheduleBotTurn() {
-      state.busy = true;
-      setTimeout(() => {
-        if (state.gameOver || state.mode !== 'bot') return;
-        botTurnStep();
-      }, 550);
-    }
-
-    function pickBotTarget() {
-      while (state.botQueue.length > 0) {
-        const [r, c] = state.botQueue.shift();
-        if (r >= 0 && r < SIZE && c >= 0 && c < SIZE) {
-          const v = state.myData.board[r][c];
-          if (v === 0 || v === 1) return [r, c];
-        }
-      }
-      const candidates = [];
-      for (let r = 0; r < SIZE; r++) {
-        for (let c = 0; c < SIZE; c++) {
-          const v = state.myData.board[r][c];
-          if (v === 0 || v === 1) candidates.push([r, c]);
-        }
-      }
-      if (!candidates.length) return null;
-      return candidates[Math.floor(Math.random() * candidates.length)];
+      if (enemyDead) { state.gameOver = true; renderBattle(); document.getElementById('endModal').classList.add('active'); return; }
+      if (!res.hit) { state.activeTurn = 'enemy'; renderBattle(); setTimeout(botTurnStep, 500); } else renderBattle();
     }
 
     function botTurnStep() {
       if (state.gameOver) return;
-      const target = pickBotTarget();
-      if (!target) {
-        state.busy = false;
-        return;
-      }
-      const [r, c] = target;
+      const cands = [];
+      for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++) if (state.myData.board[r][c] < 2) cands.push([r, c]);
+      if (!cands.length) return;
+      const [r, c] = cands[Math.floor(Math.random() * cands.length)];
       state.lastShotEnemy = [r, c];
-      let res = { valid: false, hit: false, sunk: false };
-
-      if (state.rule === 'extended' && getWeaponStock(state.enemyData, 'bomb_3x3') > 0 && Math.random() < 0.14) {
-        state.enemyData.arsenal.bomb_3x3--;
-        state.enemyData.bombs = state.enemyData.arsenal.bomb_3x3;
-        const coords = getWeaponOffsets('bomb_3x3', r, c);
-        for (const [nr, nc] of coords) {
-          const sub = applyShot(state.enemyData, state.myData, nr, nc);
-          if (sub.valid) res.valid = true;
-          if (sub.hit) res.hit = true;
-          if (sub.sunk) res.sunk = true;
-        }
-      } else {
-        res = applyShot(state.enemyData, state.myData, r, c);
-      }
-
-      if (!res.valid) {
-        state.busy = false;
-        return;
-      }
-
-      if (res.sunk) {
-        sfx.sunk();
-        triggerBoardShake('leftBattleGrid');
-        state.botQueue = [];
-      } else if (res.hit) {
-        sfx.hit();
-        [[-1, 0], [1, 0], [0, -1], [0, 1]].forEach(([dr, dc]) => {
-          const nr = r + dr;
-          const nc = c + dc;
-          if (nr >= 0 && nr < SIZE && nc >= 0 && nc < SIZE) {
-            const v = state.myData.board[nr][nc];
-            if (v === 0 || v === 1) state.botQueue.push([nr, nc]);
-          }
-        });
-      } else {
-        sfx.miss();
-      }
-
-      if (countAliveShips(state.myData) === 0) {
-        state.gameOver = true;
-        state.busy = false;
-        renderBattle();
-        document.getElementById('endModalTitle').textContent = 'Поражение';
-        document.getElementById('endModalText').textContent = 'Капитан Джек потопил твой флот.';
-        document.getElementById('endModal').classList.add('active');
-        return;
-      }
-
-      if (res.hit) {
-        document.getElementById('battleStatus').textContent =
-          res.sunk ? 'Бот потопил твой корабль! Стреляет ещё...' : 'Бот попал! Стреляет ещё...';
-        renderBattle();
-        setTimeout(botTurnStep, 550);
-      } else {
-        state.activeTurn = 'me';
-        state.busy = false;
-        document.getElementById('battleStatus').textContent =
-          `Бот промахнулся (${LETTERS[r]}${c + 1}). Твой ход!`;
-        renderBattle();
-      }
+      const res = applyShot(state.enemyData, state.myData, r, c);
+      if (countAliveShips(state.myData) === 0) { state.gameOver = true; renderBattle(); document.getElementById('endModal').classList.add('active'); return; }
+      if (res.hit) { renderBattle(); setTimeout(botTurnStep, 500); } else { state.activeTurn = 'me'; renderBattle(); }
     }
 
-    // ==================== СОБЫТИЯ ====================
-    nameInput.addEventListener('change', () => {
-      try { localStorage.setItem('sea_battle_name', getPlayerName()); } catch {}
-    });
-
-    document.getElementById('soundToggleBtn').addEventListener('click', () => {
-      soundEnabled = !soundEnabled;
-      document.getElementById('soundToggleBtn').textContent = soundEnabled ? '🔊' : '🔇';
-      if (soundEnabled) sfx.click();
-    });
-
     document.getElementById('homeBtn').addEventListener('click', goHome);
-
-    document.getElementById('modeBotBtn').addEventListener('click', () => {
-      sfx.click();
-      detachRoomListener();
-      state.roomCode = null;
-      state.myRole = null;
-      startSetup('bot');
-    });
-
-    document.getElementById('modeOnlineBtn').addEventListener('click', () => {
-      sfx.click();
-      document.getElementById('onlineLobby').classList.toggle('active');
-    });
-
-    document.getElementById('joinCodeInput').addEventListener('input', (e) => {
-      e.target.value = normalizeNumericCode(e.target.value);
-    });
-
+    document.getElementById('modeBotBtn').addEventListener('click', () => startSetup('bot'));
+    document.getElementById('modeOnlineBtn').addEventListener('click', () => document.getElementById('onlineLobby').classList.toggle('active'));
+    document.getElementById('joinCodeInput').addEventListener('input', (e) => { e.target.value = normalizeNumericCode(e.target.value); });
     document.getElementById('createRoomBtn').addEventListener('click', createOnlineRoom);
     document.getElementById('joinRoomBtn').addEventListener('click', joinOnlineRoom);
-
-    document.getElementById('copyCodeBtn').addEventListener('click', () => {
-      const code = document.getElementById('createdRoomCode').textContent;
-      const ta = document.createElement('textarea');
-      ta.value = code;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      setLobbyStatus(`Код ${code} скопирован! Отправь его сыну.`);
-      sfx.click();
-    });
-
-    document.querySelectorAll('.rule-option').forEach(opt => {
-      opt.addEventListener('click', () => {
-        sfx.click();
-        state.rule = opt.dataset.rule;
-        document.querySelectorAll('.rule-option').forEach(el => el.classList.remove('selected'));
-        opt.classList.add('selected');
-        document.getElementById('ruleHint').textContent =
-          state.rule === 'classic'
-            ? 'Классический режим: обычный флот 10 кораблей, только точные выстрелы по клеткам.'
-            : 'Расширенный режим: арсенал с «Бомбой 3×3», «Крестом» и «Тяжёлой 5×5».';
-      });
-    });
-
-    document.getElementById('rotateBtn').addEventListener('click', () => {
-      if (state.myReady) return;
-      sfx.click();
-      state.horizontal = !state.horizontal;
-      renderSetup();
-    });
-
-    window.addEventListener('keydown', (e) => {
-      if (state.screen === 'setup' && !state.myReady && (e.code === 'KeyR' || e.code === 'Space')) {
-        e.preventDefault();
-        sfx.click();
-        state.horizontal = !state.horizontal;
-        renderSetup();
-      }
-    });
-
-    document.getElementById('autoPlaceBtn').addEventListener('click', () => {
-      if (state.myReady) return;
-      sfx.click();
-      autoPlaceFleet(state.myData);
-      selectNextAvailableLen(state.myData);
-      renderSetup();
-    });
-
-    document.getElementById('clearBoardBtn').addEventListener('click', () => {
-      if (state.myReady) return;
-      sfx.click();
-      state.myData.board = createEmptyBoard();
-      state.myData.ships = [];
-      state.myData.remaining = { 4: 1, 3: 2, 2: 3, 1: 4 };
-      state.selectedLen = 4;
-      renderSetup();
-    });
-
-    document.getElementById('saveLayoutBtn').addEventListener('click', saveFleetLayoutToStorage);
-    document.getElementById('loadLayoutBtn').addEventListener('click', loadFleetLayoutFromStorage);
+    document.getElementById('rotateBtn').addEventListener('click', () => { state.horizontal = !state.horizontal; });
+    document.getElementById('autoPlaceBtn').addEventListener('click', () => { autoPlaceFleet(state.myData); selectNextAvailableLen(state.myData); renderSetup(); });
+    document.getElementById('clearBoardBtn').addEventListener('click', () => { state.myData = createPlayerData(); state.selectedLen = 4; renderSetup(); });
     document.getElementById('startBattleBtn').addEventListener('click', confirmFleetReady);
-
-    document.getElementById('arsenalToggleBtn').addEventListener('click', () => {
-      sfx.click();
-      document.getElementById('arsenalDrawer').classList.toggle('open');
-    });
-
-    document.getElementById('standardShotBtn').addEventListener('click', () => {
-      sfx.click();
-      state.selectedWeapon = 'standard';
-      renderBattle();
-    });
-
-    document.getElementById('bombBonusBtn').addEventListener('click', () => {
-      if (getWeaponStock(state.myData, 'bomb_3x3') <= 0 || state.busy || state.gameOver || state.activeTurn !== 'me') return;
-      sfx.click();
-      state.selectedWeapon = state.selectedWeapon === 'bomb_3x3' ? 'standard' : 'bomb_3x3';
-      renderBattle();
-    });
-
-    document.querySelectorAll('.quick-msg-btn').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        if (state.mode !== 'online' || !state.roomCode) return;
-        sfx.click();
-        const text = `${getPlayerName()}: ${btn.dataset.msg}`;
-        document.getElementById('chatToast').textContent = text;
-        const ref = roomDocRef(state.roomCode);
-        await updateDoc(ref, {
-          chatSeq: Date.now(),
-          lastChatText: text
-        });
-      });
-    });
-
-    document.getElementById('playAgainBtn').addEventListener('click', async () => {
-      document.getElementById('endModal').classList.remove('active');
-      if (state.mode === 'online' && state.roomCode) {
-        const ref = roomDocRef(state.roomCode);
-        await updateDoc(ref, {
-          status: 'setup',
-          winner: null,
-          turn: 'host',
-          lastShotText: '',
-          'host.ready': false,
-          'guest.ready': false,
-          'host.hitsScored': 0,
-          'guest.hitsScored': 0,
-          'host.bombs': 2,
-          'guest.bombs': 2,
-          'host.arsenal': { bomb_3x3: 2, cross_5: 1, heavy_5x5: 1 },
-          'guest.arsenal': { bomb_3x3: 2, cross_5: 1, heavy_5x5: 1 }
-        });
-      } else {
-        startSetup('bot');
-      }
-    });
-
     document.getElementById('toMenuBtn').addEventListener('click', goHome);
+    document.getElementById('playAgainBtn').addEventListener('click', () => { document.getElementById('endModal').classList.remove('active'); startSetup(state.mode); });
+    document.querySelectorAll('.quick-msg-btn').forEach(btn => btn.addEventListener('click', async () => {
+      if (state.mode !== 'online' || !state.roomCode) return;
+      const text = `${getPlayerName()}: ${btn.dataset.msg}`;
+      document.getElementById('chatToast').textContent = text;
+      await update(getRoomRef(state.roomCode), { chatSeq: Date.now(), lastChatText: text });
+    }));
   </script>
 </body>
 </html>
