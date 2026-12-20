@@ -1,23 +1,25 @@
 {
-  "name": "Морской бой",
-  "short_name": "Морской бой",
-  "description": "Морской бой в тетрадном стиле: игра с ботом и онлайн по 5-значному коду.",
-  "start_url": "./index.html",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "any",
-  "background_color": "#fcfdff",
-  "theme_color": "#3c36b0",
-  "icons": [
-    {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
-  ]
+"name": "РњРѕСЂСЃРєРѕР№ Р±РѕР№",
+"short_name": "РњРѕСЂСЃРєРѕР№ Р±РѕР№",
+"description": "РњРѕСЂСЃРєРѕР№ Р±РѕР№ РІ С‚РµС‚СЂР°РґРЅРѕРј СЃС‚РёР»Рµ: РёРіСЂР° СЃ Р±РѕС‚РѕРј Рё РѕРЅР»Р°Р№РЅ РїРѕ 5-Р·РЅР°С‡РЅРѕРјСѓ РєРѕРґСѓ.",
+"start_url": "/sea-battle/index.html",
+"scope": "/sea-battle/",
+"display": "standalone",
+"orientation": "any",
+"background_color": "#fcfdff",
+"theme_color": "#3c36b0",
+"icons": [
+{
+"src": "/sea-battle/icon-192.png",
+"sizes": "192x192",
+"type": "image/png",
+"purpose": "any"
+},
+{
+"src": "/sea-battle/icon-512.png",
+"sizes": "512x512",
+"type": "image/png",
+"purpose": "any maskable"
+}
+]
 }
