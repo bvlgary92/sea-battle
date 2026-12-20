@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <link rel="manifest" href="./manifest.json">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Морской бой</title>
@@ -1345,10 +1344,24 @@
     async function ensureFirebase() {
       if (fbReadyPromise) return fbReadyPromise;
       fbReadyPromise = (async () => {
-        if (typeof __firebase_config === 'undefined') {
-          throw new Error('Онлайн-режим недоступен в этом окружении (нет конфигурации Firebase).');
+        const defaultFirebaseConfig = {
+          apiKey: "AIzaSyAht12M4RqO2-YzLkv94xYspkvpz6wSq2o",
+          authDomain: "sea-battle-8ded8.firebaseapp.com",
+          databaseURL: "https://sea-battle-8ded8-default-rtdb.firebaseio.com",
+          projectId: "sea-battle-8ded8",
+          storageBucket: "sea-battle-8ded8.firebasestorage.app",
+          messagingSenderId: "1090442930063",
+          appId: "1:1090442930063:web:cdcc481be2f3b65bd94dfa"
+        };
+        let firebaseConfig = defaultFirebaseConfig;
+        try {
+          if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+            const parsed = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+            if (parsed && parsed.apiKey) firebaseConfig = parsed;
+          }
+        } catch {
+          firebaseConfig = defaultFirebaseConfig;
         }
-        const firebaseConfig = JSON.parse(__firebase_config);
         const app = initializeApp(firebaseConfig);
         db = getFirestore(app);
         auth = getAuth(app);
@@ -2692,10 +2705,5 @@
 
     document.getElementById('toMenuBtn').addEventListener('click', goHome);
   </script>
-  <script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sea-battle/sw.js').catch(() => {});
-  }
-</script>
 </body>
 </html>
