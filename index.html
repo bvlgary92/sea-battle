@@ -189,7 +189,6 @@
       overflow: hidden;
     }
 
-    /* Единый SVG-слой поверх сетки для всех кораблей */
     .ships-svg-layer {
       position: absolute;
       inset: 0;
@@ -570,7 +569,6 @@
       return el;
     }
 
-    /* Рисует один цельный SVG-корабль в координатах 100×100 (1 клетка = 10×10) */
     function appendShipSVG(svg, ship, sunk) {
       const cells = ship.cells;
       const rows = cells.map(([r]) => r);
@@ -590,7 +588,6 @@
       const g = svgEl('g', {});
 
       if (len === 1) {
-        // Катер: цельный каплевидный/овальный корпус с рубкой
         const cx = x + 5, cy = y + 5;
         g.appendChild(svgEl('ellipse', { cx, cy, rx: 3.8, ry: 3.6, fill: fillHull, stroke, 'stroke-width': 0.7 }));
         g.appendChild(svgEl('ellipse', { cx, cy, rx: 2.2, ry: 2.0, fill: fillDeck, stroke, 'stroke-width': 0.45 }));
@@ -603,9 +600,7 @@
         const cy = y + 5;
         const d = `M ${x + 1.4} ${cy} Q ${x + 3.2} ${y + 1.2} ${x + 7.2} ${y + 1.2} L ${x + w - 2.6} ${y + 1.2} Q ${x + w - 1} ${y + 1.2} ${x + w - 1} ${cy} Q ${x + w - 1} ${y + h - 1.2} ${x + w - 2.6} ${y + h - 1.2} L ${x + 7.2} ${y + h - 1.2} Q ${x + 3.2} ${y + h - 1.2} ${x + 1.4} ${cy} Z`;
         g.appendChild(svgEl('path', { d, fill: fillHull, stroke, 'stroke-width': 0.7, 'stroke-linejoin': 'round' }));
-        // Внутренняя палубная полоса
         g.appendChild(svgEl('rect', { x: x + 6.5, y: y + 2.6, width: Math.max(2, w - 9.5), height: 4.8, rx: 1.8, fill: fillDeck, stroke, 'stroke-width': 0.35 }));
-        // Рубка для 3–4-палубных кораблей
         if (len >= 3) {
           const bx = x + w * 0.5 - 3.6;
           g.appendChild(svgEl('rect', { x: bx, y: y + 2.9, width: 7.2, height: 4.2, rx: 1.1, fill: '#fff', stroke, 'stroke-width': 0.5 }));
@@ -646,7 +641,6 @@
       frame.className = 'board-frame';
       if (onLeave) frame.addEventListener('mouseleave', onLeave);
 
-      // Единый SVG-слой с кораблями
       const shipsSvg = svgEl('svg', { class: 'ships-svg-layer', viewBox: '0 0 100 100', preserveAspectRatio: 'none' });
       (playerData.ships || []).forEach(ship => {
         if (showShips || ship.sunk) appendShipSVG(shipsSvg, ship, Boolean(ship.sunk));
@@ -787,7 +781,7 @@
           state.gameOver = true; const iWon = data.winner === state.myRole;
           sfx[iWon ? 'win' : 'miss']();
           document.getElementById('endModalTitle').textContent = iWon ? 'Победа! 🎉' : 'Поражение';
-          document.getElementById('endModalText').textContent = iWon ? 'Ты потопил весь флот!' : 'Соперник победил.';
+          document.getElementById('endModalText').textContent = iWon ? 'Ты потопил весь флот противника.' : 'Соперник потопил весь твой флот.';
           document.getElementById('endModal').classList.add('active');
         }
       }
@@ -961,7 +955,15 @@
         return;
       }
 
-      if (enemyDead) { state.gameOver = true; sfx.win(); renderBattle(); document.getElementById('endModal').classList.add('active'); return; }
+      if (enemyDead) {
+        state.gameOver = true;
+        sfx.win();
+        renderBattle();
+        document.getElementById('endModalTitle').textContent = 'Победа! 🎉';
+        document.getElementById('endModalText').textContent = 'Ты потопил весь флот противника.';
+        document.getElementById('endModal').classList.add('active');
+        return;
+      }
       if (!anyHit) { state.activeTurn = 'enemy'; renderBattle(); setTimeout(botTurnStep, 480); } else renderBattle();
     }
 
@@ -1013,7 +1015,15 @@
       document.getElementById('battleLog').textContent = res.sunk
         ? `Бот потопил твой корабль на ${coordLabel(r, c)}!`
         : (res.hit ? `Бот попал на ${coordLabel(r, c)}!` : `Бот промахнулся (${coordLabel(r, c)}).`);
-      if (countAliveShips(state.myData) === 0) { state.gameOver = true; renderBattle(); document.getElementById('endModal').classList.add('active'); return; }
+      if (countAliveShips(state.myData) === 0) {
+        state.gameOver = true;
+        sfx.miss();
+        renderBattle();
+        document.getElementById('endModalTitle').textContent = 'Поражение';
+        document.getElementById('endModalText').textContent = 'Бот потопил весь твой флот.';
+        document.getElementById('endModal').classList.add('active');
+        return;
+      }
       if (res.hit) { renderBattle(); setTimeout(botTurnStep, 480); } else { state.activeTurn = 'me'; renderBattle(); }
     }
 
