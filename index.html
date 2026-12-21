@@ -176,80 +176,46 @@
     .board-header-label { font-size: 16px; font-weight: 900; color: var(--ink-dark); margin-bottom: 6px; }
     .grid-with-coords { display: grid; grid-template-columns: 24px repeat(10, var(--cell-size)); grid-template-rows: 24px repeat(10, var(--cell-size)); user-select: none; }
     .coord-cell { display: flex; align-items: center; justify-content: center; font-size: clamp(11px, 1.5vw, 14px); font-weight: 800; color: var(--ink); }
-    .board-frame { grid-column: 2 / span 10; grid-row: 2 / span 10; display: grid; grid-template-columns: repeat(10, var(--cell-size)); grid-template-rows: repeat(10, var(--cell-size)); border: 3px solid var(--ink); border-radius: 3px; background: rgba(255, 255, 255, 0.45); position: relative; }
+    .board-frame {
+      grid-column: 2 / span 10;
+      grid-row: 2 / span 10;
+      display: grid;
+      grid-template-columns: repeat(10, var(--cell-size));
+      grid-template-rows: repeat(10, var(--cell-size));
+      border: 3px solid var(--ink);
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
 
-    .cell { width: var(--cell-size); height: var(--cell-size); border: 1px solid rgba(110, 168, 224, 0.52); position: relative; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-    .cell:hover { background: rgba(99, 94, 224, 0.12); }
-    .cell.preview-ok { background: rgba(65, 201, 76, 0.28) !important; outline: 2px dashed #259b2f; outline-offset: -2px; z-index: 4; }
-    .cell.preview-bad { background: rgba(217, 38, 38, 0.26) !important; outline: 2px dashed #b91c1c; outline-offset: -2px; z-index: 4; }
-    .cell.ship-part { background: transparent; }
-
-    .ship-hull {
+    /* Единый SVG-слой поверх сетки для всех кораблей */
+    .ships-svg-layer {
       position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
-      z-index: 1;
-      background:
-        repeating-linear-gradient(
-          -45deg,
-          rgba(60, 54, 176, 0.14),
-          rgba(60, 54, 176, 0.14) 3px,
-          rgba(255, 255, 255, 0.78) 3px,
-          rgba(255, 255, 255, 0.78) 7px
-        );
-      border: 2.5px solid var(--ink-dark);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.65);
-    }
-
-    .ship-hull::after {
-      content: "";
-      position: absolute;
-      background: rgba(60, 54, 176, 0.38);
-      border-radius: 999px;
-    }
-
-    .ship-hull.single { inset: 4px; border-radius: 50%; }
-    .ship-hull.single::after { width: 34%; height: 34%; left: 33%; top: 33%; }
-
-    .ship-hull.h-start { inset: 3px 0 3px 3px; border-right: none; border-radius: 18px 0 0 18px; }
-    .ship-hull.h-mid { inset: 3px 0; border-left: none; border-right: none; border-radius: 0; }
-    .ship-hull.h-end { inset: 3px 3px 3px 0; border-left: none; border-radius: 0 14px 14px 0; }
-    .ship-hull.h-start::after, .ship-hull.h-mid::after, .ship-hull.h-end::after { height: 22%; left: 0; right: 0; top: 39%; }
-
-    .ship-hull.v-start { inset: 3px 3px 0 3px; border-bottom: none; border-radius: 18px 18px 0 0; }
-    .ship-hull.v-mid { inset: 0 3px; border-top: none; border-bottom: none; border-radius: 0; }
-    .ship-hull.v-end { inset: 0 3px 3px 3px; border-top: none; border-radius: 0 0 14px 14px; }
-    .ship-hull.v-start::after, .ship-hull.v-mid::after, .ship-hull.v-end::after { width: 22%; top: 0; bottom: 0; left: 39%; }
-
-    .ship-bridge {
-      position: absolute;
-      width: 54%;
-      height: 54%;
-      left: 23%;
-      top: 23%;
-      border-radius: 5px;
-      background: #ffffff;
-      border: 2px solid var(--ink-dark);
       z-index: 2;
-      pointer-events: none;
-      box-shadow: 0 1px 2px rgba(37, 32, 125, 0.2);
     }
 
-    .cell.sunk .ship-hull {
-      border-color: var(--sunk-red);
-      background:
-        repeating-linear-gradient(
-          -45deg,
-          rgba(217, 38, 38, 0.24),
-          rgba(217, 38, 38, 0.24) 3px,
-          rgba(255, 236, 236, 0.85) 3px,
-          rgba(255, 236, 236, 0.85) 7px
-        );
+    .cell {
+      width: var(--cell-size);
+      height: var(--cell-size);
+      border: 1px solid rgba(110, 168, 224, 0.48);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 3;
     }
-    .cell.sunk .ship-hull::after { background: rgba(217, 38, 38, 0.45); }
-    .cell.sunk .ship-bridge { border-color: var(--sunk-red); background: #ffe5e5; }
+    .cell:hover { background: rgba(99, 94, 224, 0.1); }
+    .cell.preview-ok { background: rgba(65, 201, 76, 0.28) !important; outline: 2px dashed #259b2f; outline-offset: -2px; z-index: 5; }
+    .cell.preview-bad { background: rgba(217, 38, 38, 0.26) !important; outline: 2px dashed #b91c1c; outline-offset: -2px; z-index: 5; }
 
-    .mark-miss { width: 28%; height: 28%; background: var(--ink); border-radius: 50%; opacity: 0.78; pointer-events: none; z-index: 3; }
-    .mark-hit { position: relative; width: 80%; height: 80%; pointer-events: none; z-index: 4; }
+    .mark-miss { width: 28%; height: 28%; background: var(--ink); border-radius: 50%; opacity: 0.78; pointer-events: none; z-index: 4; }
+    .mark-hit { position: relative; width: 82%; height: 82%; pointer-events: none; z-index: 5; }
     .mark-hit::before, .mark-hit::after { content: ""; position: absolute; left: 50%; top: 50%; width: 100%; height: 4px; background: var(--hit-orange); border-radius: 4px; }
     .mark-hit::before { transform: translate(-50%, -50%) rotate(45deg); }
     .mark-hit::after { transform: translate(-50%, -50%) rotate(-45deg); }
@@ -263,11 +229,6 @@
     .fleet-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; }
     .fleet-row.selected { background: #e5e4ff; border-color: var(--ink); }
     .fleet-row.empty { opacity: 0.4; cursor: default; }
-    .mini-ship { display: inline-flex; align-items: center; height: 18px; }
-    .mini-ship span { width: 18px; height: 16px; border: 2px solid var(--ink-dark); background: rgba(60,54,176,0.16); margin-left: -2px; }
-    .mini-ship span:first-child { margin-left: 0; border-radius: 8px 0 0 8px; }
-    .mini-ship span:last-child { border-radius: 0 8px 8px 0; }
-    .mini-ship.one span { border-radius: 50%; }
     .setup-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .setup-controls .sketch-btn { flex: 1 1 45%; }
     .setup-start-row { margin-top: 10px; }
@@ -292,8 +253,8 @@
     .arsenal-drawer.open { display: flex; }
     .weapon-chip { font-family: inherit; font-size: 13px; font-weight: 800; padding: 6px 10px; border-radius: 9px; border: 2px solid var(--ink); background: #f5f5ff; color: var(--ink-dark); cursor: pointer; }
     .weapon-chip.selected { background: #fff1dc; border-color: var(--hit-orange); color: #b54708; }
-    .cell.aoe-preview { background: rgba(255, 123, 0, 0.24) !important; outline: 2px dashed var(--hit-orange); outline-offset: -2px; z-index: 4; }
-    .cell.last-shot::after { content: ""; position: absolute; inset: 2px; border: 2.5px solid #ff7b00; border-radius: 50%; pointer-events: none; z-index: 5; }
+    .cell.aoe-preview { background: rgba(255, 123, 0, 0.24) !important; outline: 2px dashed var(--hit-orange); outline-offset: -2px; z-index: 5; }
+    .cell.last-shot::after { content: ""; position: absolute; inset: 2px; border: 2.5px solid #ff7b00; border-radius: 50%; pointer-events: none; z-index: 6; }
     .quick-chat-bar { display: none; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
     .quick-chat-bar.visible { display: flex; }
     .quick-msg-btn { font-family: inherit; font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px; border: 2px solid var(--ink); background: #fff; color: var(--ink-dark); cursor: pointer; }
@@ -480,6 +441,7 @@
       window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
     }
 
+    const SVG_NS = 'http://www.w3.org/2000/svg';
     const SIZE = 10;
     const LETTERS = ['А', 'Б', 'В', 'Г', 'Д', 'Е', 'Ж', 'З', 'И', 'К'];
     const FLEET_DEF = [4, 3, 3, 2, 2, 2, 1, 1, 1, 1];
@@ -602,21 +564,76 @@
       return res;
     }
 
-    function getShipSegmentClass(ship, r, c) {
-      if (!ship || ship.cells.length <= 1) return 'single';
-      const idx = ship.cells.findIndex(([sr, sc]) => sr === r && sc === c);
-      const horiz = ship.horiz ?? (ship.cells[0][0] === ship.cells[ship.cells.length - 1][0]);
-      const prefix = horiz ? 'h' : 'v';
-      if (idx === 0) return `${prefix}-start`;
-      if (idx === ship.cells.length - 1) return `${prefix}-end`;
-      return `${prefix}-mid`;
+    function svgEl(tag, attrs = {}) {
+      const el = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+      return el;
     }
 
-    function hasBridge(ship, r, c) {
-      if (!ship || ship.len < 3) return false;
-      const midIdx = Math.floor(ship.len / 2);
-      const [mr, mc] = ship.cells[midIdx];
-      return mr === r && mc === c;
+    /* Рисует один цельный SVG-корабль в координатах 100×100 (1 клетка = 10×10) */
+    function appendShipSVG(svg, ship, sunk) {
+      const cells = ship.cells;
+      const rows = cells.map(([r]) => r);
+      const cols = cells.map(([, c]) => c);
+      const minR = Math.min(...rows), maxR = Math.max(...rows);
+      const minC = Math.min(...cols), maxC = Math.max(...cols);
+      const len = cells.length;
+      const horiz = ship.horiz ?? (minR === maxR);
+
+      const x = minC * 10, y = minR * 10;
+      const w = (maxC - minC + 1) * 10;
+      const h = (maxR - minR + 1) * 10;
+
+      const stroke = sunk ? '#d92626' : '#25207d';
+      const fillHull = sunk ? '#ffd6d6' : '#e6e8ff';
+      const fillDeck = sunk ? '#ffb5b5' : '#cdd2ff';
+      const g = svgEl('g', {});
+
+      if (len === 1) {
+        // Катер: цельный каплевидный/овальный корпус с рубкой
+        const cx = x + 5, cy = y + 5;
+        g.appendChild(svgEl('ellipse', { cx, cy, rx: 3.8, ry: 3.6, fill: fillHull, stroke, 'stroke-width': 0.7 }));
+        g.appendChild(svgEl('ellipse', { cx, cy, rx: 2.2, ry: 2.0, fill: fillDeck, stroke, 'stroke-width': 0.45 }));
+        g.appendChild(svgEl('circle', { cx: cx + 0.5, cy, r: 0.75, fill: stroke }));
+        svg.appendChild(g);
+        return;
+      }
+
+      if (horiz) {
+        const cy = y + 5;
+        const d = `M ${x + 1.4} ${cy} Q ${x + 3.2} ${y + 1.2} ${x + 7.2} ${y + 1.2} L ${x + w - 2.6} ${y + 1.2} Q ${x + w - 1} ${y + 1.2} ${x + w - 1} ${cy} Q ${x + w - 1} ${y + h - 1.2} ${x + w - 2.6} ${y + h - 1.2} L ${x + 7.2} ${y + h - 1.2} Q ${x + 3.2} ${y + h - 1.2} ${x + 1.4} ${cy} Z`;
+        g.appendChild(svgEl('path', { d, fill: fillHull, stroke, 'stroke-width': 0.7, 'stroke-linejoin': 'round' }));
+        // Внутренняя палубная полоса
+        g.appendChild(svgEl('rect', { x: x + 6.5, y: y + 2.6, width: Math.max(2, w - 9.5), height: 4.8, rx: 1.8, fill: fillDeck, stroke, 'stroke-width': 0.35 }));
+        // Рубка для 3–4-палубных кораблей
+        if (len >= 3) {
+          const bx = x + w * 0.5 - 3.6;
+          g.appendChild(svgEl('rect', { x: bx, y: y + 2.9, width: 7.2, height: 4.2, rx: 1.1, fill: '#fff', stroke, 'stroke-width': 0.5 }));
+          g.appendChild(svgEl('circle', { cx: x + w * 0.5 + 1.2, cy, r: 0.65, fill: stroke }));
+        } else {
+          g.appendChild(svgEl('circle', { cx: x + w * 0.55, cy, r: 1.25, fill: '#fff', stroke, 'stroke-width': 0.45 }));
+        }
+      } else {
+        const cx = x + 5;
+        const d = `M ${cx} ${y + 1.4} Q ${x + w - 1.2} ${y + 3.2} ${x + w - 1.2} ${y + 7.2} L ${x + w - 1.2} ${y + h - 2.6} Q ${x + w - 1.2} ${y + h - 1} ${cx} ${y + h - 1} Q ${x + 1.2} ${y + h - 1} ${x + 1.2} ${y + h - 2.6} L ${x + 1.2} ${y + 7.2} Q ${x + 1.2} ${y + 3.2} ${cx} ${y + 1.4} Z`;
+        g.appendChild(svgEl('path', { d, fill: fillHull, stroke, 'stroke-width': 0.7, 'stroke-linejoin': 'round' }));
+        g.appendChild(svgEl('rect', { x: x + 2.6, y: y + 6.5, width: 4.8, height: Math.max(2, h - 9.5), rx: 1.8, fill: fillDeck, stroke, 'stroke-width': 0.35 }));
+        if (len >= 3) {
+          const by = y + h * 0.5 - 3.6;
+          g.appendChild(svgEl('rect', { x: x + 2.9, y: by, width: 4.2, height: 7.2, rx: 1.1, fill: '#fff', stroke, 'stroke-width': 0.5 }));
+          g.appendChild(svgEl('circle', { cx, cy: y + h * 0.5 + 1.2, r: 0.65, fill: stroke }));
+        } else {
+          g.appendChild(svgEl('circle', { cx, cy: y + h * 0.55, r: 1.25, fill: '#fff', stroke, 'stroke-width': 0.45 }));
+        }
+      }
+      svg.appendChild(g);
+    }
+
+    function createMiniShipSVG(len) {
+      const w = len * 18 + 6;
+      const svg = svgEl('svg', { width: w, height: 18, viewBox: `0 0 ${len * 10} 10` });
+      appendShipSVG(svg, { cells: Array.from({ length: len }, (_, i) => [0, i]), len, horiz: true }, false);
+      return svg;
     }
 
     function buildGridDOM(container, playerData, showShips, onClick, onHover, onLeave, lastShotCoord = null) {
@@ -624,25 +641,24 @@
       container.appendChild(Object.assign(document.createElement('div'), { className: 'coord-cell' }));
       for (let c = 1; c <= SIZE; c++) { const n = document.createElement('div'); n.className = 'coord-cell'; n.textContent = c; container.appendChild(n); }
       for (let r = 0; r < SIZE; r++) { const l = document.createElement('div'); l.className = 'coord-cell'; l.style.gridColumn = '1'; l.style.gridRow = String(r + 2); l.textContent = LETTERS[r]; container.appendChild(l); }
-      const frame = document.createElement('div'); frame.className = 'board-frame';
+
+      const frame = document.createElement('div');
+      frame.className = 'board-frame';
       if (onLeave) frame.addEventListener('mouseleave', onLeave);
+
+      // Единый SVG-слой с кораблями
+      const shipsSvg = svgEl('svg', { class: 'ships-svg-layer', viewBox: '0 0 100 100', preserveAspectRatio: 'none' });
+      (playerData.ships || []).forEach(ship => {
+        if (showShips || ship.sunk) appendShipSVG(shipsSvg, ship, Boolean(ship.sunk));
+      });
+      frame.appendChild(shipsSvg);
+
       for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++) {
         const cell = document.createElement('div'); cell.className = 'cell'; cell.dataset.r = r; cell.dataset.c = c;
         if (lastShotCoord && lastShotCoord[0] === r && lastShotCoord[1] === c) cell.classList.add('last-shot');
-        const val = playerData.board[r][c], ship = findShipAt(playerData.ships, r, c);
-        if ((showShips && ship) || val === 4) {
-          if (ship) {
-            cell.classList.add('ship-part');
-            const hull = document.createElement('div');
-            hull.className = `ship-hull ${getShipSegmentClass(ship, r, c)}`;
-            cell.appendChild(hull);
-            if (hasBridge(ship, r, c)) {
-              cell.appendChild(Object.assign(document.createElement('div'), { className: 'ship-bridge' }));
-            }
-          }
-        }
+        const val = playerData.board[r][c];
         if (val === 2) cell.appendChild(Object.assign(document.createElement('div'), { className: 'mark-miss' }));
-        else if (val === 3) { cell.classList.add('ship-part'); cell.appendChild(Object.assign(document.createElement('div'), { className: 'mark-hit' })); }
+        else if (val === 3) cell.appendChild(Object.assign(document.createElement('div'), { className: 'mark-hit' }));
         else if (val === 4) { cell.classList.add('sunk'); cell.appendChild(Object.assign(document.createElement('div'), { className: 'mark-hit' })); }
         if (onClick) cell.addEventListener('click', () => onClick(r, c));
         if (onHover) cell.addEventListener('mouseenter', () => onHover(r, c));
@@ -812,13 +828,6 @@
       pData.remaining[state.selectedLen]--; selectNextAvailableLen(pData); sfx.click(); renderSetup();
     }
 
-    function renderMiniShip(len) {
-      const wrap = document.createElement('div');
-      wrap.className = 'mini-ship' + (len === 1 ? ' one' : '');
-      for (let i = 0; i < len; i++) wrap.appendChild(document.createElement('span'));
-      return wrap;
-    }
-
     function renderSetup() {
       const pData = state.myData;
       document.getElementById('fleetLeftCount').textContent = `${pData.ships.length}/10`;
@@ -830,7 +839,7 @@
         const count = pData.remaining[len];
         const row = document.createElement('div'); row.className = 'fleet-row' + (count === 0 ? ' empty' : '') + (state.selectedLen === len && count > 0 ? ' selected' : '');
         const left = document.createElement('div'); left.style.display = 'flex'; left.style.alignItems = 'center'; left.style.gap = '8px';
-        left.appendChild(renderMiniShip(len));
+        left.appendChild(createMiniShipSVG(len));
         const label = document.createElement('span'); label.textContent = SHIP_NAMES[len]; left.appendChild(label);
         const cnt = document.createElement('span'); cnt.style.fontWeight = '900'; cnt.textContent = `×${count}`;
         row.append(left, cnt);
