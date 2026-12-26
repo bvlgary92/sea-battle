@@ -60,7 +60,7 @@
 
     .notebook-page {
       width: 100%;
-      max-width: 1060px;
+      max-width: 1120px;
       height: 100%;
       background-color: var(--paper-bg);
       background-image:
@@ -205,7 +205,7 @@
     }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    .menu-wrap { max-width: 820px; width: 100%; margin: 0 auto; text-align: center; }
+    .menu-wrap { max-width: 880px; width: 100%; margin: 0 auto; text-align: center; }
     .menu-subtitle { font-size: 13px; color: #4f4a99; margin: 0; font-weight: 700; }
 
     .name-bar {
@@ -224,10 +224,10 @@
 
     .mode-cards {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
       margin: 10px auto;
-      max-width: 760px;
+      max-width: 860px;
     }
     .mode-card {
       background:
@@ -237,24 +237,25 @@
       background-size: 16px 16px;
       border: 3px solid var(--ink);
       border-radius: 14px;
-      padding: 12px 10px;
+      padding: 10px 8px;
       cursor: pointer;
       box-shadow: 4px 4px 0 rgba(60, 54, 176, 0.2);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       font-family: inherit;
     }
     .mode-card:hover { transform: translateY(-2px); background-color: #f8f8ff; }
     .mode-card.host-card { border-color: #2f9e44; }
+    .mode-card.trio-card { border-color: #d98a00; }
     .mode-card.join-card.active { background-color: #eef0ff; box-shadow: inset 0 0 0 2px var(--ink); }
-    .mode-card-title { font-size: 16px; font-weight: 900; color: var(--ink-dark); }
+    .mode-card-title { font-size: 15px; font-weight: 900; color: var(--ink-dark); }
     .mode-card-desc { font-size: 11px; color: #55509e; line-height: 1.2; }
 
     .rooms-panel {
       display: none;
-      max-width: 760px;
+      max-width: 860px;
       margin: 6px auto 8px;
       padding: 10px 12px;
       background: rgba(255, 255, 255, 0.95);
@@ -300,7 +301,7 @@
     .lobby-error { margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--sunk-red); min-height: 16px; word-break: break-word; text-align: center; }
 
     .wait-card {
-      max-width: 460px;
+      max-width: 480px;
       width: 100%;
       margin: 0 auto;
       padding: 20px 18px;
@@ -311,7 +312,10 @@
       box-shadow: 5px 5px 0 rgba(60, 54, 176, 0.2);
     }
     .wait-title { margin: 0 0 6px; font-size: 20px; color: var(--ink-dark); }
-    .wait-sub { margin: 0 0 14px; font-size: 13px; font-weight: 700; color: #2f9e44; }
+    .wait-sub { margin: 0 0 10px; font-size: 13px; font-weight: 700; color: #2f9e44; }
+    .wait-slots { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 14px; text-align: left; }
+    .wait-slot { padding: 6px 10px; border-radius: 8px; border: 2px dashed rgba(60,54,176,0.35); background: #f8f9ff; font-size: 13px; font-weight: 800; }
+    .wait-slot.filled { border-style: solid; border-color: #2f9e44; background: #ebfaee; color: #1f6f2e; }
     .wait-dots::after {
       content: "";
       animation: waitDots 1.2s steps(4, end) infinite;
@@ -324,7 +328,7 @@
     }
 
     .economy-hint {
-      max-width: 760px;
+      max-width: 860px;
       margin: 6px auto 0;
       font-size: 12px;
       font-weight: 700;
@@ -415,6 +419,7 @@
       padding-top: 4px;
       border-top: 2px dashed rgba(60, 54, 176, 0.35);
     }
+    .bomb-shop.hidden { display: none; }
     .bomb-shop-title {
       font-size: 12px;
       font-weight: 900;
@@ -493,6 +498,11 @@
       flex-shrink: 0;
       z-index: 20;
     }
+    .bonus-bar.trio-only-mode #arsenalToggleBtn,
+    .bonus-bar.trio-only-mode #bombBonusBtn,
+    .bonus-bar.trio-only-mode #arsenalDrawer {
+      display: none !important;
+    }
     .bonus-btn { padding: 4px 10px; font-size: 12px; }
     .bonus-btn.active { background: #fff1dc; border-color: var(--hit-orange); color: #b54708; }
 
@@ -528,12 +538,15 @@
     .chat-toast { text-align: center; font-size: 12px; font-weight: 800; color: #2f9e44; min-height: 0; line-height: 1.2; flex-shrink: 0; }
 
     .battle-boards { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: nowrap; flex: 1 1 auto; min-height: 0; }
+    .battle-boards.trio-boards { gap: 8px; }
     .turn-arrow-wrap { display: flex; flex-direction: column; align-items: center; min-width: 52px; }
     .turn-arrow { width: 40px; height: 40px; transition: transform 0.28s ease; }
     .turn-arrow.left { transform: rotate(180deg); }
     .turn-arrow-label { font-size: 10px; font-weight: 900; color: #21882a; margin-top: 2px; white-space: nowrap; }
-    .board-side { display: flex; flex-direction: column; align-items: center; }
+    .board-side { display: flex; flex-direction: column; align-items: center; position: relative; }
     .board-side.active-target .board-frame { box-shadow: 0 0 0 3px rgba(65, 201, 76, 0.65); }
+    .board-side.locked-target .board-frame { opacity: 0.62; box-shadow: 0 0 0 2.5px rgba(217, 38, 38, 0.6); }
+    .board-side.eliminated-side .board-frame { opacity: 0.45; }
     .board-sub { font-size: 11px; color: #524d96; margin-top: 2px; font-weight: 700; }
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(31, 24, 58, 0.58); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
@@ -541,6 +554,9 @@
     .modal-card { width: 100%; max-width: 420px; background: #fff; border: 3.5px solid var(--ink); border-radius: 14px; padding: 24px 20px; text-align: center; }
     .modal-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
+    @media (max-width: 900px) {
+      .mode-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 540px; }
+    }
     @media (max-width: 820px) {
       :root { --cell-size: clamp(16px, min(4.0vw, 6.2dvh), 30px); }
       .notebook-shell { padding: 3px; }
@@ -579,7 +595,7 @@
       <div class="page-content">
         <section id="menuScreen" class="screen active">
           <div class="menu-wrap">
-            <p class="menu-subtitle">Играй с ботом или в комнате</p>
+            <p class="menu-subtitle">Играй с ботом, вдвоём или втроём</p>
 
             <div class="name-bar">
               <label for="playerNameInput">Твоё имя:</label>
@@ -593,11 +609,15 @@
               </button>
               <button class="mode-card host-card" id="createRoomBtn" type="button">
                 <div class="mode-card-title">Создать комнату</div>
-                <div class="mode-card-desc">Создать и ждать игрока</div>
+                <div class="mode-card-desc">На двоих · ждать игрока</div>
               </button>
               <button class="mode-card join-card" id="joinListBtn" type="button">
                 <div class="mode-card-title">Присоединиться</div>
-                <div class="mode-card-desc">Выбрать из списка комнат</div>
+                <div class="mode-card-desc">Список комнат (2 и 3)</div>
+              </button>
+              <button class="mode-card trio-card" id="createTrioBtn" type="button">
+                <div class="mode-card-title">На троих</div>
+                <div class="mode-card-desc">3 поля · только 1×1</div>
               </button>
             </div>
 
@@ -615,28 +635,29 @@
             <div class="lobby-error" id="lobbyError"></div>
 
             <div class="economy-hint">
-              Старт: 100 🪙. Лимит на бой: 5×5 — 1 (5), Крест — 1 (3), 3×3 — 2 (2). В бою: +1 за попадание, +3 за потопление.
+              В бою 1×1 / с ботом: старт 100 🪙, бомбы 5×5 (1), Крест (1), 3×3 (2). В режиме «На троих» бомб нет, цели чередуются до промаха.
             </div>
           </div>
         </section>
 
         <section id="waitScreen" class="screen">
           <div class="wait-card">
-            <h2 class="wait-title">Комната создана</h2>
-            <p class="wait-sub">Ожидание игрока<span class="wait-dots"></span></p>
+            <h2 class="wait-title" id="waitTitle">Комната создана</h2>
+            <p class="wait-sub">Ожидание игроков<span class="wait-dots"></span></p>
+            <div class="wait-slots" id="waitSlots"></div>
             <button class="sketch-btn" id="cancelWaitBtn" type="button">Отменить</button>
           </div>
         </section>
 
         <section id="setupScreen" class="screen">
-          <div class="setup-banner" id="setupBanner">Жми «Авто», пока не понравится расстановка, и выбери бомбы</div>
+          <div class="setup-banner" id="setupBanner">Жми «Авто», пока не понравится расстановка</div>
           <div class="setup-layout">
             <div class="board-container"><div class="grid-with-coords" id="setupGridWrap"></div></div>
             <aside class="fleet-panel">
               <div class="fleet-title"><span>Твой флот</span><span id="fleetLeftCount">10/10</span></div>
               <div class="fleet-list" id="fleetList"></div>
 
-              <div class="bomb-shop">
+              <div class="bomb-shop" id="bombShop">
                 <div class="bomb-shop-title">
                   <span>Бомбы в бой</span>
                   <span>🪙 <span id="setupCoinsText">100</span></span>
@@ -648,7 +669,7 @@
                 <button class="sketch-btn auto-btn" id="autoPlaceBtn" type="button">⇄ Авто</button>
                 <button class="sketch-btn primary" id="startBattleBtn" type="button">▶▶ В бой!</button>
               </div>
-              <div class="waiting-badge" id="waitingReadyBadge">Твой флот готов! Ждём соперника...</div>
+              <div class="waiting-badge" id="waitingReadyBadge">Твой флот готов! Ждём соперников...</div>
             </aside>
           </div>
         </section>
@@ -668,31 +689,14 @@
             <div class="arsenal-drawer" id="arsenalDrawer"></div>
           </div>
 
-          <div class="battle-boards">
-            <div class="board-side" id="leftBoardSide">
-              <div class="board-header-label" id="leftPlayerName">Игрок</div>
-              <div class="grid-with-coords" id="leftBattleGrid"></div>
-              <div class="board-sub" id="leftShipsLeft">Кораблей: 10</div>
-            </div>
-            <div class="turn-arrow-wrap">
-              <svg id="turnArrow" class="turn-arrow right" viewBox="0 0 60 60" fill="none">
-                <path d="M8 10 L52 30 L8 50 L18 30 Z" fill="#41c94c" stroke="#256f2c" stroke-width="3.5" stroke-linejoin="round"/>
-              </svg>
-              <div class="turn-arrow-label" id="turnArrowLabel">Твой ход</div>
-            </div>
-            <div class="board-side active-target" id="rightBoardSide">
-              <div class="board-header-label" id="rightPlayerName">Капитан Джек</div>
-              <div class="grid-with-coords" id="rightBattleGrid"></div>
-              <div class="board-sub" id="rightShipsLeft">Кораблей: 10</div>
-            </div>
-          </div>
+          <div class="battle-boards" id="battleBoards"></div>
 
           <div class="chat-toast" id="chatToast"></div>
           <div class="quick-chat-bar" id="quickChatBar">
             <button class="quick-msg-btn" type="button" data-msg="Мимо! 😄">Мимо! 😄</button>
             <button class="quick-msg-btn" type="button" data-msg="Ну держись! 🔥">Ну держись! 🔥</button>
             <button class="quick-msg-btn" type="button" data-msg="Красивый выстрел! 👏">Красивый выстрел! 👏</button>
-            <button class="quick-msg-btn" type="button" data-msg="Бомба пошла! 💣">Бомба пошла! 💣</button>
+            <button class="quick-msg-btn" type="button" data-msg="Поехали! ⚓">Поехали! ⚓</button>
           </div>
         </section>
       </div>
@@ -726,6 +730,7 @@
     const SHIP_NAMES = { 4: 'Линкор', 3: 'Крейсер', 2: 'Эсминец', 1: 'Катер' };
     const COINS_KEY = 'sea_battle_coins_v1';
     const START_COINS = 100;
+    const TRIO_ORDER = ['p1', 'p2', 'p3'];
 
     const firebaseConfig = {
       apiKey: "AIzaSyAht12M4RqO2-YzLkv94xYspkvpz6wSq2o",
@@ -739,7 +744,9 @@
 
     let rtdb = null, auth = null, currentUser = null;
     let roomRefActive = null, roomListenerActive = null;
-    let roomsListRefActive = null, roomsListListenerActive = null;
+    let rooms2RefActive = null, rooms2ListenerActive = null;
+    let rooms3RefActive = null, rooms3ListenerActive = null;
+    let latestRooms2 = {}, latestRooms3 = {};
     let fbReadyPromise = null, audioCtx = null;
 
     let soundEnabled = (() => { try { return localStorage.getItem('sea_battle_sound') !== '0'; } catch { return true; } })();
@@ -787,15 +794,36 @@
     function getPlayerName() { return (nameInput.value || '').trim() || 'Игрок'; }
 
     const state = {
-      screen: 'menu', mode: 'bot',
+      screen: 'menu',
+      mode: 'bot', // 'bot' | 'online' | 'trio'
       coins: loadCoins(),
       selectedLoadout: { bomb_3x3: 0, cross_5: 0, heavy_5x5: 0 },
-      myData: null, enemyData: null, enemyName: 'Капитан Джек', activeTurn: 'me',
-      gameOver: false, busy: false, botHits: [], selectedWeapon: 'standard',
-      aimCoord: null, touchDragging: false, suppressNextClick: false,
-      lastShotMy: null, lastShotEnemy: null, roomId: null, myRole: null,
-      myReady: false, enemyReady: false, lastChatSeq: 0
+      myData: null,
+      enemyData: null,
+      enemyName: 'Капитан Джек',
+      trioPlayers: {},      // { p1: {uid,name,ready,board,ships,eliminated}, p2, p3 }
+      trioTurnRole: 'p1',
+      trioLastTarget: null,
+      activeTurn: 'me',
+      gameOver: false,
+      busy: false,
+      botHits: [],
+      selectedWeapon: 'standard',
+      aimCoord: null,
+      touchDragging: false,
+      suppressNextClick: false,
+      lastShotMy: null,
+      lastShotEnemy: null,
+      trioLastShots: {},   // { [targetRole]: [r, c] }
+      roomId: null,
+      roomKind: '2p',      // '2p' | '3p'
+      myRole: null,
+      myReady: false,
+      enemyReady: false,
+      lastChatSeq: 0
     };
+
+    function isTrioMode() { return state.mode === 'trio'; }
 
     function updateCoinDisplays() {
       const c = Math.max(0, Math.floor(state.coins));
@@ -809,7 +837,7 @@
       updateCoinDisplays();
     }
 
-    function isSpecialWeaponActive() { return state.selectedWeapon !== 'standard'; }
+    function isSpecialWeaponActive() { return !isTrioMode() && state.selectedWeapon !== 'standard'; }
 
     function tryLockLandscape() {
       try {
@@ -824,13 +852,24 @@
       if (!page) return;
       const w = (page.clientWidth || window.innerWidth) - 56;
       const h = page.clientHeight || window.innerHeight;
-      const isBattle = state.screen === 'battle';
-      const byWidth = isBattle
-        ? (w - 96) / 20
-        : (state.screen === 'setup' ? (w - 348) / 11 : (w - 120) / 10);
-      const reservedH = isBattle ? 104 + (state.mode === 'online' ? 24 : 0) : 40;
-      const byHeight = (h - reservedH) / 11;
-      const size = Math.max(15, Math.min(38, Math.floor(Math.min(byWidth, byHeight))));
+      let size;
+      if (state.screen === 'battle') {
+        if (isTrioMode()) {
+          const byWidth = (w - 64) / 33;
+          const byHeight = (h - 122) / 11;
+          size = Math.max(12, Math.min(28, Math.floor(Math.min(byWidth, byHeight))));
+        } else {
+          const byWidth = (w - 96) / 20;
+          const byHeight = (h - 104 - (state.mode === 'online' ? 24 : 0)) / 11;
+          size = Math.max(15, Math.min(38, Math.floor(Math.min(byWidth, byHeight))));
+        }
+      } else if (state.screen === 'setup') {
+        const byWidth = (w - 348) / 11;
+        const byHeight = (h - 40) / 11;
+        size = Math.max(15, Math.min(38, Math.floor(Math.min(byWidth, byHeight))));
+      } else {
+        size = 24;
+      }
       document.documentElement.style.setProperty('--cell-size', `${size}px`);
     }
     window.addEventListener('resize', fitBoardsToViewport);
@@ -848,8 +887,11 @@
       })().catch((e) => { fbReadyPromise = null; throw e; });
       return fbReadyPromise;
     }
-    const getRoomsRootRef = () => ref(rtdb, 'sea_battle_rooms');
-    const getRoomRef = (id) => ref(rtdb, `sea_battle_rooms/${id}`);
+
+    const getRooms2RootRef = () => ref(rtdb, 'sea_battle_rooms');
+    const getRooms3RootRef = () => ref(rtdb, 'sea_battle_rooms_3p');
+    const getRoomRef = (id, kind = state.roomKind) => ref(rtdb, `${kind === '3p' ? 'sea_battle_rooms_3p' : 'sea_battle_rooms'}/${id}`);
+
     const createEmptyBoard = () => Array.from({ length: SIZE }, () => Array(SIZE).fill(0));
     function createPlayerData() {
       return { board: createEmptyBoard(), ships: [], remaining: { 4: 1, 3: 2, 2: 3, 1: 4 }, hitsScored: 0, arsenal: { bomb_3x3: 0, cross_5: 0, heavy_5x5: 0 } };
@@ -888,6 +930,7 @@
       }
     }
     function getWeaponCells(r, c, weaponId) {
+      if (isTrioMode()) return [[r, c]];
       const w = WEAPON_CATALOG[weaponId] || WEAPON_CATALOG.standard;
       if (w.shape === 'single') return [[r, c]];
       const res = [];
@@ -960,7 +1003,7 @@
       for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++) {
         const cell = document.createElement('div'); cell.className = 'cell'; cell.dataset.r = r; cell.dataset.c = c;
         if (lastShotCoord && lastShotCoord[0] === r && lastShotCoord[1] === c) cell.classList.add('last-shot');
-        const val = playerData.board[r][c];
+        const val = playerData.board?.[r]?.[c] ?? 0;
         if (val === 2) cell.appendChild(Object.assign(document.createElement('div'), { className: 'mark-miss' }));
         else if (val === 3) cell.appendChild(Object.assign(document.createElement('div'), { className: 'mark-hit' }));
         else if (val === 4) { cell.classList.add('sunk'); cell.appendChild(Object.assign(document.createElement('div'), { className: 'mark-hit' })); }
@@ -972,80 +1015,22 @@
     }
 
     function clearPreviews(container) {
+      if (!container) return;
       container.querySelectorAll('.aoe-preview, .aoe-center').forEach(el =>
         el.classList.remove('aoe-preview', 'aoe-center')
       );
     }
-    function showShotPreview(r, c) {
-      const wrap = document.getElementById('rightBattleGrid'); clearPreviews(wrap);
-      if (state.gameOver || state.activeTurn !== 'me') return;
+    function showShotPreview(wrap, r, c) {
+      if (!wrap) return;
+      clearPreviews(wrap);
+      if (state.gameOver || state.activeTurn !== 'me' || !isSpecialWeaponActive()) return;
       const weapon = state.selectedWeapon;
-      if (weapon === 'standard') return;
       getWeaponCells(r, c, weapon).forEach(([cr, cc]) => {
         const el = wrap.querySelector(`.cell[data-r="${cr}"][data-c="${cc}"]`);
         if (el) el.classList.add('aoe-preview');
       });
       const centerEl = wrap.querySelector(`.cell[data-r="${r}"][data-c="${c}"]`);
       if (centerEl) centerEl.classList.add('aoe-center');
-    }
-
-    function getCellFromTouch(touch) {
-      const target = document.elementFromPoint(touch.clientX, touch.clientY);
-      const cell = target?.closest?.('#rightBattleGrid .cell');
-      if (!cell) return null;
-      return [Number(cell.dataset.r), Number(cell.dataset.c)];
-    }
-
-    function bindTouchAiming() {
-      const grid = document.getElementById('rightBattleGrid');
-      if (!grid || grid.dataset.aimBound === '1') return;
-      grid.dataset.aimBound = '1';
-
-      grid.addEventListener('touchstart', (e) => {
-        if (state.gameOver || state.busy || state.activeTurn !== 'me' || !isSpecialWeaponActive()) return;
-        const touch = e.touches[0];
-        if (!touch) return;
-        const coord = getCellFromTouch(touch);
-        state.touchDragging = true;
-        state.suppressNextClick = true;
-        if (coord) {
-          state.aimCoord = coord;
-          showShotPreview(coord[0], coord[1]);
-        }
-      }, { passive: true });
-
-      grid.addEventListener('touchmove', (e) => {
-        if (!state.touchDragging || state.gameOver || state.busy || state.activeTurn !== 'me' || !isSpecialWeaponActive()) return;
-        const touch = e.touches[0];
-        if (!touch) return;
-        e.preventDefault();
-        const coord = getCellFromTouch(touch);
-        if (coord) {
-          state.aimCoord = coord;
-          showShotPreview(coord[0], coord[1]);
-        }
-      }, { passive: false });
-
-      const finishTouchShot = (e) => {
-        if (!state.touchDragging) return;
-        state.touchDragging = false;
-        const touch = e.changedTouches && e.changedTouches[0];
-        const coord = (touch && getCellFromTouch(touch)) || state.aimCoord;
-        clearPreviews(grid);
-        state.aimCoord = null;
-        if (coord && !state.gameOver && !state.busy && state.activeTurn === 'me' && isSpecialWeaponActive()) {
-          handlePlayerShot(coord[0], coord[1]);
-        }
-        setTimeout(() => { state.suppressNextClick = false; }, 120);
-      };
-
-      grid.addEventListener('touchend', finishTouchShot, { passive: true });
-      grid.addEventListener('touchcancel', () => {
-        state.touchDragging = false;
-        state.aimCoord = null;
-        clearPreviews(grid);
-        setTimeout(() => { state.suppressNextClick = false; }, 120);
-      }, { passive: true });
     }
 
     function showScreen(name) {
@@ -1064,27 +1049,29 @@
       if (roomRefActive && roomListenerActive) off(roomRefActive, 'value', roomListenerActive);
       roomRefActive = null; roomListenerActive = null;
     }
-    function detachRoomsListListener() {
-      if (roomsListRefActive && roomsListListenerActive) off(roomsListRefActive, 'value', roomsListListenerActive);
-      roomsListRefActive = null; roomsListListenerActive = null;
+    function detachRoomsListListeners() {
+      if (rooms2RefActive && rooms2ListenerActive) off(rooms2RefActive, 'value', rooms2ListenerActive);
+      if (rooms3RefActive && rooms3ListenerActive) off(rooms3RefActive, 'value', rooms3ListenerActive);
+      rooms2RefActive = null; rooms2ListenerActive = null;
+      rooms3RefActive = null; rooms3ListenerActive = null;
     }
 
     async function cancelWaitingRoom() {
-      const id = state.roomId;
+      const id = state.roomId, kind = state.roomKind;
       detachRoomListener();
       state.roomId = null; state.myRole = null;
       if (id && rtdb) {
-        try { await remove(getRoomRef(id)); } catch {}
+        try { await remove(getRoomRef(id, kind)); } catch {}
       }
       showScreen('menu');
     }
 
     async function goHome() {
-      const waitingHost = state.screen === 'wait' && state.myRole === 'host' && state.roomId;
+      const waitingHost = state.screen === 'wait' && (state.myRole === 'host' || state.myRole === 'p1') && state.roomId;
       detachRoomListener();
-      detachRoomsListListener();
+      detachRoomsListListeners();
       if (waitingHost && rtdb) {
-        try { await remove(getRoomRef(state.roomId)); } catch {}
+        try { await remove(getRoomRef(state.roomId, state.roomKind)); } catch {}
       }
       state.roomId = null; state.myRole = null; state.aimCoord = null; state.touchDragging = false;
       document.getElementById('endModal').classList.remove('active');
@@ -1105,35 +1092,58 @@
       return `${min} мин назад`;
     }
 
-    function renderRoomsList(snapshotVal) {
+    function renderCombinedRoomsList() {
       const list = document.getElementById('roomsList');
       list.innerHTML = '';
-      const entries = Object.entries(snapshotVal || {})
-        .filter(([, r]) => r && r.status === 'waiting' && r.host && r.host.uid !== currentUser?.uid)
-        .sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
+      const items = [];
 
-      if (!entries.length) {
-        list.innerHTML = '<div class="rooms-empty">Пока нет комнат. Нажми «Создать комнату» или «Обновить».</div>';
+      Object.entries(latestRooms2 || {}).forEach(([id, r]) => {
+        if (r && r.status === 'waiting' && r.host && r.host.uid !== currentUser?.uid) {
+          items.push({ kind: '2p', id, hostName: r.host.name || 'Игрок', label: 'На двоих · ждёт игрока', createdAt: r.createdAt || 0 });
+        }
+      });
+
+      Object.entries(latestRooms3 || {}).forEach(([id, r]) => {
+        if (r && r.status === 'waiting') {
+          const players = r.players || {};
+          const count = TRIO_ORDER.filter(k => players[k] && players[k].uid).length;
+          const alreadyIn = TRIO_ORDER.some(k => players[k]?.uid === currentUser?.uid);
+          if (!alreadyIn && count > 0 && count < 3) {
+            items.push({
+              kind: '3p',
+              id,
+              hostName: players.p1?.name || 'Игрок',
+              label: `На троих · ${count}/3 игроков`,
+              createdAt: r.createdAt || 0
+            });
+          }
+        }
+      });
+
+      items.sort((a, b) => b.createdAt - a.createdAt);
+
+      if (!items.length) {
+        list.innerHTML = '<div class="rooms-empty">Пока нет открытых комнат. Нажми «Создать комнату» или «На троих».</div>';
         return;
       }
 
-      entries.forEach(([id, r]) => {
+      items.forEach((item) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'room-item';
         const left = document.createElement('div');
         const nameEl = document.createElement('div');
         nameEl.className = 'room-item-name';
-        nameEl.textContent = r.host.name || 'Игрок';
+        nameEl.textContent = item.hostName;
         const metaEl = document.createElement('div');
         metaEl.className = 'room-item-meta';
-        metaEl.textContent = `Ждёт игрока · ${formatRoomTime(r.createdAt)}`;
+        metaEl.textContent = `${item.label} · ${formatRoomTime(item.createdAt)}`;
         left.append(nameEl, metaEl);
         const action = document.createElement('span');
         action.className = 'sketch-btn primary';
         action.textContent = 'Войти';
         btn.append(left, action);
-        btn.addEventListener('click', () => joinRoomById(id));
+        btn.addEventListener('click', () => item.kind === '3p' ? joinTrioRoom(item.id) : joinRoom2p(item.id));
         list.appendChild(btn);
       });
     }
@@ -1144,20 +1154,17 @@
       const willOpen = !panel.classList.contains('active');
       panel.classList.toggle('active', willOpen);
       btn.classList.toggle('active', willOpen);
-      if (!willOpen) {
-        detachRoomsListListener();
-        return;
-      }
+      if (!willOpen) { detachRoomsListListeners(); return; }
       try {
         setLobbyError('');
         document.getElementById('roomsList').innerHTML = '<div class="rooms-empty">Подключаемся...</div>';
         await ensureFirebase();
-        detachRoomsListListener();
-        const rootRef = getRoomsRootRef();
-        const cb = (snap) => renderRoomsList(snap.exists() ? snap.val() : {});
-        roomsListRefActive = rootRef;
-        roomsListListenerActive = cb;
-        onValue(rootRef, cb);
+        detachRoomsListListeners();
+        const r2 = getRooms2RootRef(), r3 = getRooms3RootRef();
+        const cb2 = (snap) => { latestRooms2 = snap.exists() ? snap.val() : {}; renderCombinedRoomsList(); };
+        const cb3 = (snap) => { latestRooms3 = snap.exists() ? snap.val() : {}; renderCombinedRoomsList(); };
+        rooms2RefActive = r2; rooms2ListenerActive = cb2; onValue(r2, cb2);
+        rooms3RefActive = r3; rooms3ListenerActive = cb3; onValue(r3, cb3);
       } catch (err) {
         setLobbyError(err.message || 'Не удалось загрузить комнаты.');
       }
@@ -1165,73 +1172,57 @@
 
     async function createOnlineRoom() {
       try {
-        detachRoomsListListener();
+        detachRoomsListListeners();
         document.getElementById('roomsPanel').classList.remove('active');
         document.getElementById('joinListBtn').classList.remove('active');
         setLobbyError(''); setLobbyStatus('Создаём комнату...');
         await ensureFirebase();
 
         const id = `room_${currentUser.uid}_${Date.now()}`;
-        const rRef = getRoomRef(id);
-        await withTimeout(set(rRef, {
-          status: 'waiting',
-          createdAt: Date.now(),
-          turn: 'host',
-          winner: null,
+        await withTimeout(set(getRoomRef(id, '2p'), {
+          status: 'waiting', createdAt: Date.now(), turn: 'host', winner: null,
           host: { uid: currentUser.uid, name: getPlayerName(), ready: false, board: createEmptyBoard(), ships: [], hitsScored: 0, arsenal: { bomb_3x3: 0, cross_5: 0, heavy_5x5: 0 } },
-          guest: null,
-          lastShotText: '', lastShotBy: '', lastShotCoord: null, chatSeq: 0, lastChatText: ''
+          guest: null, lastShotText: '', lastShotBy: '', lastShotCoord: null, chatSeq: 0, lastChatText: ''
         }), 10000, 'Создание комнаты');
 
-        state.mode = 'online';
-        state.roomId = id;
-        state.myRole = 'host';
-        state.lastChatSeq = 0;
+        state.mode = 'online'; state.roomKind = '2p'; state.roomId = id; state.myRole = 'host'; state.lastChatSeq = 0;
         setLobbyStatus('');
+        document.getElementById('waitTitle').textContent = 'Комната на двоих';
+        document.getElementById('waitSlots').innerHTML = `<div class="wait-slot filled">1. ${getPlayerName()}</div><div class="wait-slot">2. Ждём игрока...</div>`;
         showScreen('wait');
-        subscribeToRoom(id);
-      } catch (err) {
-        setLobbyError(err.message || 'Не удалось создать комнату.');
-      }
+        subscribeToRoom2p(id);
+      } catch (err) { setLobbyError(err.message || 'Не удалось создать комнату.'); }
     }
 
-    async function joinRoomById(roomId) {
+    async function joinRoom2p(roomId) {
       try {
         setLobbyError(''); setLobbyStatus('Входим в комнату...');
         await ensureFirebase();
-        const rRef = getRoomRef(roomId);
+        const rRef = getRoomRef(roomId, '2p');
         const snap = await withTimeout(get(rRef), 10000, 'Поиск комнаты');
         if (!snap.exists()) { setLobbyError('Комната уже закрыта.'); return; }
         const data = snap.val();
-        if (data.status !== 'waiting' || (data.guest && data.guest.uid !== currentUser.uid)) {
-          setLobbyError('В эту комнату уже зашёл другой игрок.');
-          return;
-        }
-        detachRoomsListListener();
-        state.mode = 'online';
-        state.roomId = roomId;
-        state.myRole = 'guest';
-        state.lastChatSeq = data.chatSeq || 0;
+        if (data.status !== 'waiting' || (data.guest && data.guest.uid !== currentUser.uid)) { setLobbyError('В эту комнату уже зашёл другой игрок.'); return; }
+        detachRoomsListListeners();
+        state.mode = 'online'; state.roomKind = '2p'; state.roomId = roomId; state.myRole = 'guest'; state.lastChatSeq = data.chatSeq || 0;
         await withTimeout(update(rRef, {
           status: 'setup',
           guest: { uid: currentUser.uid, name: getPlayerName(), ready: false, board: createEmptyBoard(), ships: [], hitsScored: 0, arsenal: { bomb_3x3: 0, cross_5: 0, heavy_5x5: 0 } }
         }), 10000, 'Вход в комнату');
         setLobbyStatus('');
-        subscribeToRoom(roomId);
+        subscribeToRoom2p(roomId);
         startSetup('online');
-      } catch (err) {
-        setLobbyError(err.message || 'Не удалось подключиться.');
-      }
+      } catch (err) { setLobbyError(err.message || 'Не удалось подключиться.'); }
     }
 
-    function subscribeToRoom(id) {
+    function subscribeToRoom2p(id) {
       detachRoomListener();
-      const rRef = getRoomRef(id);
-      const cb = (snap) => { if (snap.exists()) handleRoomSnapshot(snap.val()); };
+      const rRef = getRoomRef(id, '2p');
+      const cb = (snap) => { if (snap.exists()) handleRoomSnapshot2p(snap.val()); };
       roomRefActive = rRef; roomListenerActive = cb; onValue(rRef, cb);
     }
 
-    function handleRoomSnapshot(data) {
+    function handleRoomSnapshot2p(data) {
       const meKey = state.myRole, oppKey = meKey === 'host' ? 'guest' : 'host';
       const me = data[meKey], opp = data[oppKey];
       state.enemyName = opp?.name || 'Соперник';
@@ -1242,9 +1233,7 @@
         if (data.lastShotBy === meKey) state.lastShotMy = data.lastShotCoord;
         else state.lastShotEnemy = data.lastShotCoord;
       }
-      if (data.status === 'setup' && (state.screen === 'wait' || state.screen === 'menu')) {
-        startSetup('online');
-      }
+      if (data.status === 'setup' && (state.screen === 'wait' || state.screen === 'menu')) startSetup('online');
       if (state.screen === 'setup' && data.status === 'setup') {
         state.myReady = Boolean(me?.ready); state.enemyReady = Boolean(opp?.ready);
         const badge = document.getElementById('waitingReadyBadge');
@@ -1252,10 +1241,10 @@
         if (state.myReady) badge.textContent = state.enemyReady ? 'Оба готовы! Начинаем...' : `Ждём, пока ${state.enemyName} будет готов...`;
       }
       if (data.status === 'playing' && (state.screen === 'setup' || state.screen === 'menu' || state.screen === 'wait')) {
-        syncOnlineBoardsFromData(me, opp, data); enterBattleScreen();
+        syncOnlineBoardsFromData2p(me, opp, data); enterBattleScreen();
       }
       if ((data.status === 'playing' || data.status === 'finished') && state.screen === 'battle') {
-        syncOnlineBoardsFromData(me, opp, data); renderBattle();
+        syncOnlineBoardsFromData2p(me, opp, data); renderBattle();
         if (data.status === 'finished' && !state.gameOver) {
           state.gameOver = true; const iWon = data.winner === state.myRole;
           if (iWon) addCoins(10);
@@ -1267,12 +1256,148 @@
       }
     }
 
-    function syncOnlineBoardsFromData(me, opp, data) {
+    function syncOnlineBoardsFromData2p(me, opp, data) {
       if (me) { state.myData.board = me.board || createEmptyBoard(); state.myData.ships = me.ships || []; state.myData.hitsScored = me.hitsScored || 0; state.myData.arsenal = me.arsenal || state.myData.arsenal; }
       if (opp) { state.enemyData.board = opp.board || createEmptyBoard(); state.enemyData.ships = opp.ships || []; state.enemyData.hitsScored = opp.hitsScored || 0; }
       state.activeTurn = data.turn === state.myRole ? 'me' : 'enemy';
       state.busy = false;
       document.getElementById('battleStatus').textContent = data.lastShotText || (state.activeTurn === 'me' ? 'Твой ход!' : 'Ход соперника...');
+    }
+
+    // --- РЕЖИМ НА ТРОИХ ---
+    async function createTrioRoom() {
+      try {
+        detachRoomsListListeners();
+        document.getElementById('roomsPanel').classList.remove('active');
+        document.getElementById('joinListBtn').classList.remove('active');
+        setLobbyError(''); setLobbyStatus('Создаём комнату на троих...');
+        await ensureFirebase();
+
+        const id = `trio_${currentUser.uid}_${Date.now()}`;
+        await withTimeout(set(getRoomRef(id, '3p'), {
+          status: 'waiting',
+          createdAt: Date.now(),
+          turnRole: 'p1',
+          lastTarget: null,
+          winner: null,
+          lastShotText: '',
+          chatSeq: 0,
+          lastChatText: '',
+          players: {
+            p1: { uid: currentUser.uid, name: getPlayerName(), ready: false, eliminated: false, board: createEmptyBoard(), ships: [] },
+            p2: null,
+            p3: null
+          }
+        }), 10000, 'Создание комнаты на троих');
+
+        state.mode = 'trio'; state.roomKind = '3p'; state.roomId = id; state.myRole = 'p1'; state.lastChatSeq = 0;
+        setLobbyStatus('');
+        subscribeToRoomTrio(id);
+        renderTrioWaitSlots({ p1: { name: getPlayerName() } });
+        showScreen('wait');
+      } catch (err) { setLobbyError(err.message || 'Не удалось создать комнату.'); }
+    }
+
+    async function joinTrioRoom(roomId) {
+      try {
+        setLobbyError(''); setLobbyStatus('Входим в комнату...');
+        await ensureFirebase();
+        const rRef = getRoomRef(roomId, '3p');
+        let assignedRole = null;
+        await withTimeout(runTransaction(rRef, (cur) => {
+          if (!cur || cur.status !== 'waiting') return cur;
+          cur.players = cur.players || {};
+          for (const k of TRIO_ORDER) {
+            if (cur.players[k]?.uid === currentUser.uid) { assignedRole = k; return cur; }
+          }
+          for (const k of ['p2', 'p3']) {
+            if (!cur.players[k]) {
+              cur.players[k] = { uid: currentUser.uid, name: getPlayerName(), ready: false, eliminated: false, board: createEmptyBoard(), ships: [] };
+              assignedRole = k;
+              return cur;
+            }
+          }
+          return cur;
+        }), 10000, 'Вход в комнату на троих');
+
+        if (!assignedRole) { setLobbyError('В комнате уже 3 игрока.'); return; }
+        detachRoomsListListeners();
+        state.mode = 'trio'; state.roomKind = '3p'; state.roomId = roomId; state.myRole = assignedRole;
+        subscribeToRoomTrio(roomId);
+        const snap = await get(rRef);
+        const cur = snap.val();
+        const filled = TRIO_ORDER.filter(k => cur?.players?.[k]?.uid).length;
+        if (filled === 3) {
+          await update(rRef, { status: 'setup' });
+          startSetup('trio');
+        } else {
+          renderTrioWaitSlots(cur?.players || {});
+          showScreen('wait');
+        }
+      } catch (err) { setLobbyError(err.message || 'Не удалось войти.'); }
+    }
+
+    function renderTrioWaitSlots(players) {
+      document.getElementById('waitTitle').textContent = 'Комната на троих';
+      const filled = TRIO_ORDER.filter(k => players[k]?.uid).length;
+      document.getElementById('waitSlots').innerHTML = TRIO_ORDER.map((k, idx) => {
+        const p = players[k];
+        return `<div class="wait-slot ${p?.uid ? 'filled' : ''}">${idx + 1}. ${p?.uid ? p.name : 'Ждём игрока...'}</div>`;
+      }).join('');
+      if (filled === 3 && state.roomId && state.myRole === 'p1') {
+        update(getRoomRef(state.roomId, '3p'), { status: 'setup' }).catch(() => {});
+      }
+    }
+
+    function subscribeToRoomTrio(id) {
+      detachRoomListener();
+      const rRef = getRoomRef(id, '3p');
+      const cb = (snap) => { if (snap.exists()) handleRoomSnapshotTrio(snap.val()); };
+      roomRefActive = rRef; roomListenerActive = cb; onValue(rRef, cb);
+    }
+
+    function handleRoomSnapshotTrio(data) {
+      const players = data.players || {};
+      state.trioPlayers = players;
+      state.trioTurnRole = data.turnRole || 'p1';
+      state.trioLastTarget = data.lastTarget || null;
+      if (data.chatSeq && data.chatSeq !== state.lastChatSeq && data.lastChatText) {
+        state.lastChatSeq = data.chatSeq; document.getElementById('chatToast').textContent = data.lastChatText;
+      }
+
+      const filled = TRIO_ORDER.filter(k => players[k]?.uid).length;
+      if (state.screen === 'wait') {
+        renderTrioWaitSlots(players);
+        if (filled === 3 || data.status === 'setup') startSetup('trio');
+        return;
+      }
+      if (data.status === 'setup' && state.screen === 'menu') startSetup('trio');
+      if (state.screen === 'setup' && data.status === 'setup') {
+        const me = players[state.myRole];
+        state.myReady = Boolean(me?.ready);
+        const readyCount = TRIO_ORDER.filter(k => players[k]?.ready).length;
+        const badge = document.getElementById('waitingReadyBadge');
+        badge.classList.toggle('active', state.myReady);
+        if (state.myReady) badge.textContent = `Готовы ${readyCount}/3. Ждём остальных...`;
+      }
+      if (data.status === 'playing' && (state.screen === 'setup' || state.screen === 'menu' || state.screen === 'wait')) {
+        enterBattleScreen();
+      }
+      if ((data.status === 'playing' || data.status === 'finished') && state.screen === 'battle') {
+        state.activeTurn = data.turnRole === state.myRole ? 'me' : 'enemy';
+        state.busy = false;
+        if (data.lastShotText) document.getElementById('battleStatus').textContent = data.lastShotText;
+        renderBattle();
+        if (data.status === 'finished' && !state.gameOver) {
+          state.gameOver = true;
+          const iWon = data.winner === state.myRole;
+          sfx[iWon ? 'win' : 'miss']();
+          const winName = players[data.winner]?.name || 'Победитель';
+          document.getElementById('endModalTitle').textContent = iWon ? 'Победа! 🎉' : `Победил ${winName}`;
+          document.getElementById('endModalText').textContent = iWon ? 'Ты остался последним выжившим!' : 'Игра на троих завершена.';
+          document.getElementById('endModal').classList.add('active');
+        }
+      }
     }
 
     function startSetup(mode) {
@@ -1281,8 +1406,12 @@
       state.myData = createPlayerData(); state.enemyData = createPlayerData();
       autoPlaceFleet(state.myData);
       state.gameOver = false; state.busy = false; state.myReady = false; state.botHits = [];
-      state.lastShotMy = null; state.lastShotEnemy = null;
+      state.lastShotMy = null; state.lastShotEnemy = null; state.trioLastShots = {};
       document.getElementById('battleLog').textContent = '';
+      document.getElementById('bombShop').classList.toggle('hidden', isTrioMode());
+      document.getElementById('setupBanner').textContent = isTrioMode()
+        ? 'Режим «На троих» (без бомб): жми «Авто» и «В бой!»'
+        : 'Жми «Авто», пока не понравится расстановка, и выбери бомбы';
       renderSetup(); showScreen('setup');
     }
 
@@ -1308,10 +1437,7 @@
         minus.type = 'button'; minus.className = 'mini-btn'; minus.textContent = '−';
         minus.disabled = state.myReady || qty <= 0;
         minus.addEventListener('click', () => {
-          state.selectedLoadout[id] = qty - 1;
-          addCoins(w.cost);
-          sfx.click();
-          renderBombShop();
+          state.selectedLoadout[id] = qty - 1; addCoins(w.cost); sfx.click(); renderBombShop();
         });
 
         const countEl = document.createElement('span');
@@ -1323,10 +1449,7 @@
         plus.disabled = state.myReady || state.coins < w.cost || qty >= maxQty;
         plus.addEventListener('click', () => {
           if (state.coins < w.cost || qty >= maxQty) return;
-          addCoins(-w.cost);
-          state.selectedLoadout[id] = qty + 1;
-          sfx.click();
-          renderBombShop();
+          addCoins(-w.cost); state.selectedLoadout[id] = qty + 1; sfx.click(); renderBombShop();
         });
 
         ctrls.append(minus, countEl, plus);
@@ -1352,29 +1475,59 @@
         row.append(left, cnt);
         list.appendChild(row);
       });
-      renderBombShop();
+      if (!isTrioMode()) renderBombShop();
       updateCoinDisplays();
     }
 
     function enterBattleScreen() {
-      document.getElementById('leftPlayerName').textContent = getPlayerName();
-      document.getElementById('rightPlayerName').textContent = state.enemyName;
-      document.getElementById('roomPill').classList.toggle('visible', state.mode === 'online');
-      document.getElementById('roomPill').textContent = `Соперник: ${state.enemyName}`;
+      document.getElementById('bonusBar').classList.toggle('trio-only-mode', isTrioMode());
+      document.getElementById('roomPill').classList.toggle('visible', state.mode === 'online' || isTrioMode());
+      document.getElementById('roomPill').textContent = isTrioMode() ? 'Бой на троих (только 1×1)' : `Соперник: ${state.enemyName}`;
       showScreen('battle'); renderBattle();
     }
 
     async function confirmFleetReady() {
       if (state.myData.ships.length !== 10) return;
+      if (state.mode === 'bot') {
+        state.myData.arsenal = {
+          bomb_3x3: Math.min(state.selectedLoadout.bomb_3x3 || 0, WEAPON_CATALOG.bomb_3x3.maxPerBattle),
+          cross_5:  Math.min(state.selectedLoadout.cross_5  || 0, WEAPON_CATALOG.cross_5.maxPerBattle),
+          heavy_5x5:Math.min(state.selectedLoadout.heavy_5x5|| 0, WEAPON_CATALOG.heavy_5x5.maxPerBattle)
+        };
+        autoPlaceFleet(state.enemyData); state.activeTurn = 'me'; enterBattleScreen(); return;
+      }
+      state.myReady = true; document.getElementById('startBattleBtn').disabled = true;
+      renderSetup();
+
+      if (isTrioMode()) {
+        const rRef = getRoomRef(state.roomId, '3p');
+        await runTransaction(rRef, (cur) => {
+          if (!cur) return cur;
+          cur.players = cur.players || {};
+          const me = cur.players[state.myRole] || {};
+          me.ready = true;
+          me.board = state.myData.board;
+          me.ships = state.myData.ships;
+          me.eliminated = false;
+          cur.players[state.myRole] = me;
+          const allReady = TRIO_ORDER.every(k => cur.players[k]?.ready);
+          if (allReady) {
+            cur.status = 'playing';
+            cur.turnRole = 'p1';
+            cur.lastTarget = null;
+            cur.lastShotText = `Ходит ${cur.players.p1?.name || 'Игрок 1'}`;
+          }
+          return cur;
+        });
+        return;
+      }
+
       state.myData.arsenal = {
         bomb_3x3: Math.min(state.selectedLoadout.bomb_3x3 || 0, WEAPON_CATALOG.bomb_3x3.maxPerBattle),
         cross_5:  Math.min(state.selectedLoadout.cross_5  || 0, WEAPON_CATALOG.cross_5.maxPerBattle),
         heavy_5x5:Math.min(state.selectedLoadout.heavy_5x5|| 0, WEAPON_CATALOG.heavy_5x5.maxPerBattle)
       };
-      if (state.mode === 'bot') { autoPlaceFleet(state.enemyData); state.activeTurn = 'me'; enterBattleScreen(); return; }
-      state.myReady = true; document.getElementById('startBattleBtn').disabled = true;
-      renderSetup();
-      const rRef = getRoomRef(state.roomId), snap = await get(rRef), data = snap.val();
+      const rRef = getRoomRef(state.roomId, '2p'), snap = await get(rRef), data = snap.val();
       const meKey = state.myRole, oppKey = meKey === 'host' ? 'guest' : 'host';
       await update(rRef, {
         [`${meKey}/ready`]: true, [`${meKey}/board`]: state.myData.board, [`${meKey}/ships`]: state.myData.ships, [`${meKey}/arsenal`]: state.myData.arsenal,
@@ -1383,6 +1536,7 @@
     }
 
     function renderArsenal() {
+      if (isTrioMode()) { state.selectedWeapon = 'standard'; return; }
       const arsenal = state.myData.arsenal || {};
       document.getElementById('bombCountText').textContent = arsenal.bomb_3x3 ?? 0;
       document.getElementById('standardShotBtn').classList.toggle('active', state.selectedWeapon === 'standard');
@@ -1396,55 +1550,134 @@
         btn.textContent = `${w.name} (${count})`;
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
-          state.selectedWeapon = w.id;
-          state.aimCoord = null;
-          drawer.classList.remove('open');
+          state.selectedWeapon = w.id; state.aimCoord = null; drawer.classList.remove('open');
           renderArsenal();
-          if (w.id !== 'standard' && !state.gameOver && state.activeTurn === 'me') {
-            showShotPreview(4, 4);
-          } else {
-            clearPreviews(document.getElementById('rightBattleGrid'));
-          }
+          const wrap = document.getElementById('rightBattleGrid');
+          if (w.id !== 'standard' && !state.gameOver && state.activeTurn === 'me' && wrap) showShotPreview(wrap, 4, 4);
+          else clearPreviews(wrap);
         });
         drawer.appendChild(btn);
       });
       updateCoinDisplays();
     }
 
+    function getNextAliveRole(players, currentRole) {
+      const idx = TRIO_ORDER.indexOf(currentRole);
+      for (let step = 1; step <= TRIO_ORDER.length; step++) {
+        const cand = TRIO_ORDER[(idx + step) % TRIO_ORDER.length];
+        const p = players[cand];
+        if (p && !p.eliminated && countAliveShips(p) > 0) return cand;
+      }
+      return currentRole;
+    }
+
     function renderBattle() {
-      document.getElementById('leftShipsLeft').textContent = `Кораблей: ${countAliveShips(state.myData)}`;
-      document.getElementById('rightShipsLeft').textContent = `Кораблей: ${countAliveShips(state.enemyData)}`;
-      document.getElementById('quickChatBar').classList.toggle('visible', state.mode === 'online' && !state.gameOver);
-      document.getElementById('turnArrow').classList.toggle('left', state.activeTurn !== 'me');
-      document.getElementById('turnArrowLabel').textContent = state.activeTurn === 'me' ? 'Твой ход' : 'Ход соперника';
-      document.getElementById('rightBoardSide').classList.toggle('active-target', state.activeTurn === 'me' && !state.gameOver);
-      document.getElementById('leftBoardSide').classList.toggle('active-target', state.activeTurn !== 'me' && !state.gameOver);
+      const boardsWrap = document.getElementById('battleBoards');
       renderArsenal();
+
+      if (isTrioMode()) {
+        boardsWrap.classList.add('trio-boards');
+        boardsWrap.innerHTML = '';
+        const players = state.trioPlayers || {};
+        const myTurn = state.trioTurnRole === state.myRole && !state.gameOver;
+        const aliveOpponents = TRIO_ORDER.filter(k => k !== state.myRole && players[k] && !players[k].eliminated && countAliveShips(players[k]) > 0);
+        const mustAlternate = myTurn && aliveOpponents.length > 1 && state.trioLastTarget;
+
+        const turnName = players[state.trioTurnRole]?.name || state.trioTurnRole;
+        if (!state.gameOver) {
+          if (myTurn) {
+            const lockName = mustAlternate ? players[state.trioLastTarget]?.name : null;
+            document.getElementById('battleStatus').textContent = lockName
+              ? `Твой ход! Нельзя в ${lockName} — стреляй в другого`
+              : 'Твой ход! Выбери цель';
+          } else {
+            document.getElementById('battleStatus').textContent = `Ходит ${turnName}`;
+          }
+        }
+
+        const orderedRoles = [state.myRole, ...TRIO_ORDER.filter(k => k !== state.myRole)];
+        orderedRoles.forEach((role) => {
+          const p = players[role] || createPlayerData();
+          const isMe = role === state.myRole;
+          const alive = countAliveShips(p) > 0 && !p.eliminated;
+          const isLockedTarget = !isMe && mustAlternate && state.trioLastTarget === role;
+          const canShoot = !isMe && myTurn && alive && !isLockedTarget && !state.busy;
+
+          const side = document.createElement('div');
+          side.className = 'board-side';
+          if (role === state.trioTurnRole && !state.gameOver) side.classList.add('active-target');
+          if (isLockedTarget) side.classList.add('locked-target');
+          if (!alive) side.classList.add('eliminated-side');
+
+          const label = document.createElement('div');
+          label.className = 'board-header-label';
+          label.textContent = isMe ? `${p.name || 'Ты'} (ты)` : `${p.name || role}${isLockedTarget ? ' 🔒' : ''}`;
+
+          const gridWrap = document.createElement('div');
+          gridWrap.className = 'grid-with-coords';
+          buildGridDOM(
+            gridWrap,
+            p,
+            isMe || state.gameOver || !alive,
+            canShoot ? (r, c) => handleTrioShot(role, r, c) : null,
+            null,
+            null,
+            state.trioLastShots[role] || null
+          );
+
+          const sub = document.createElement('div');
+          sub.className = 'board-sub';
+          sub.textContent = alive ? `Кораблей: ${countAliveShips(p)}` : 'Выбыл';
+
+          side.append(label, gridWrap, sub);
+          boardsWrap.appendChild(side);
+        });
+
+        document.getElementById('quickChatBar').classList.toggle('visible', !state.gameOver);
+        fitBoardsToViewport();
+        return;
+      }
+
+      boardsWrap.classList.remove('trio-boards');
+      boardsWrap.innerHTML = `
+        <div class="board-side" id="leftBoardSide">
+          <div class="board-header-label" id="leftPlayerName">${getPlayerName()}</div>
+          <div class="grid-with-coords" id="leftBattleGrid"></div>
+          <div class="board-sub" id="leftShipsLeft">Кораблей: ${countAliveShips(state.myData)}</div>
+        </div>
+        <div class="turn-arrow-wrap">
+          <svg id="turnArrow" class="turn-arrow ${state.activeTurn !== 'me' ? 'left' : 'right'}" viewBox="0 0 60 60" fill="none">
+            <path d="M8 10 L52 30 L8 50 L18 30 Z" fill="#41c94c" stroke="#256f2c" stroke-width="3.5" stroke-linejoin="round"/>
+          </svg>
+          <div class="turn-arrow-label" id="turnArrowLabel">${state.activeTurn === 'me' ? 'Твой ход' : 'Ход соперника'}</div>
+        </div>
+        <div class="board-side ${state.activeTurn === 'me' && !state.gameOver ? 'active-target' : ''}" id="rightBoardSide">
+          <div class="board-header-label" id="rightPlayerName">${state.enemyName}</div>
+          <div class="grid-with-coords" id="rightBattleGrid"></div>
+          <div class="board-sub" id="rightShipsLeft">Кораблей: ${countAliveShips(state.enemyData)}</div>
+        </div>
+      `;
+      document.getElementById('leftBoardSide').classList.toggle('active-target', state.activeTurn !== 'me' && !state.gameOver);
+      document.getElementById('quickChatBar').classList.toggle('visible', state.mode === 'online' && !state.gameOver);
       buildGridDOM(document.getElementById('leftBattleGrid'), state.myData, true, null, null, null, state.lastShotEnemy);
+      const rightWrap = document.getElementById('rightBattleGrid');
       buildGridDOM(
-        document.getElementById('rightBattleGrid'),
+        rightWrap,
         state.enemyData,
         state.gameOver,
         handleEnemyCellClick,
-        (r, c) => { if (isSpecialWeaponActive() && !state.touchDragging) showShotPreview(r, c); },
-        () => { if (!state.touchDragging) clearPreviews(document.getElementById('rightBattleGrid')); },
+        (r, c) => { if (isSpecialWeaponActive() && !state.touchDragging) showShotPreview(rightWrap, r, c); },
+        () => { if (!state.touchDragging) clearPreviews(rightWrap); },
         state.lastShotMy
       );
-      bindTouchAiming();
       fitBoardsToViewport();
-    }
-
-    function handleEnemyCellClick(r, c) {
-      if (state.suppressNextClick) return;
-      if (state.gameOver || state.busy || state.activeTurn !== 'me') return;
-      handlePlayerShot(r, c);
     }
 
     function applyShot(attackerData, defenderData, r, c) {
       const val = defenderData.board[r][c];
       if (val === 2 || val === 3 || val === 4) return { valid: false, hit: false, sunk: false, shipLen: 0 };
       if (val === 1) {
-        defenderData.board[r][c] = 3; attackerData.hitsScored++;
+        defenderData.board[r][c] = 3; attackerData.hitsScored = (attackerData.hitsScored || 0) + 1;
         const ship = findShipAt(defenderData.ships, r, c); let sunk = false;
         if (ship && ship.cells.every(([sr, sc]) => defenderData.board[sr][sc] === 3)) {
           ship.sunk = true; ship.cells.forEach(([sr, sc]) => (defenderData.board[sr][sc] = 4)); markAroundSunk(defenderData.board, ship); sunk = true;
@@ -1455,6 +1688,69 @@
     }
 
     function coordLabel(r, c) { return `${LETTERS[r]}${c + 1}`; }
+
+    async function handleTrioShot(targetRole, r, c) {
+      if (state.gameOver || state.busy || state.trioTurnRole !== state.myRole) return;
+      const players = state.trioPlayers || {};
+      const aliveOpponents = TRIO_ORDER.filter(k => k !== state.myRole && players[k] && !players[k].eliminated && countAliveShips(players[k]) > 0);
+      if (aliveOpponents.length > 1 && state.trioLastTarget === targetRole) {
+        document.getElementById('battleLog').textContent = 'Сначала выстрели по другому игроку!';
+        return;
+      }
+
+      state.busy = true;
+      const rRef = getRoomRef(state.roomId, '3p');
+      let outcomeSfx = 'miss';
+
+      await runTransaction(rRef, (cur) => {
+        if (!cur || cur.status !== 'playing' || cur.turnRole !== state.myRole) return cur;
+        cur.players = cur.players || {};
+        const shooter = cur.players[state.myRole];
+        const target = cur.players[targetRole];
+        if (!shooter || !target || target.eliminated) return cur;
+
+        const aliveNow = TRIO_ORDER.filter(k => k !== state.myRole && cur.players[k] && !cur.players[k].eliminated && countAliveShips(cur.players[k]) > 0);
+        if (aliveNow.length > 1 && cur.lastTarget === targetRole) return cur;
+
+        const res = applyShot(shooter, target, r, c);
+        if (!res.valid) return cur;
+
+        target.eliminated = countAliveShips(target) === 0;
+        const remainingAlive = TRIO_ORDER.filter(k => cur.players[k] && !cur.players[k].eliminated && countAliveShips(cur.players[k]) > 0);
+
+        outcomeSfx = res.sunk ? 'sunk' : (res.hit ? 'hit' : 'miss');
+        const msg = res.sunk
+          ? `${shooter.name} потопил корабль у ${target.name} (${coordLabel(r, c)})!`
+          : (res.hit ? `${shooter.name} попал в ${target.name} (${coordLabel(r, c)})!` : `${shooter.name} промахнулся по ${target.name} (${coordLabel(r, c)}).`);
+
+        cur.lastShotText = msg;
+        state.trioLastShots[targetRole] = [r, c];
+
+        if (remainingAlive.length <= 1) {
+          cur.status = 'finished';
+          cur.winner = remainingAlive[0] || state.myRole;
+          cur.lastTarget = null;
+        } else if (res.hit) {
+          // Ход остаётся у стрелка, но следующий выстрел должен быть по другому живому игроку (если их >= 2)
+          cur.turnRole = state.myRole;
+          cur.lastTarget = targetRole;
+        } else {
+          // Промах до первого промаха -> ход переходит следующему живому игроку
+          cur.turnRole = getNextAliveRole(cur.players, state.myRole);
+          cur.lastTarget = null;
+        }
+        return cur;
+      });
+
+      sfx[outcomeSfx]();
+      document.getElementById('battleLog').textContent = document.getElementById('battleStatus').textContent;
+    }
+
+    function handleEnemyCellClick(r, c) {
+      if (state.suppressNextClick) return;
+      if (state.gameOver || state.busy || state.activeTurn !== 'me') return;
+      handlePlayerShot(r, c);
+    }
 
     async function handlePlayerShot(r, c) {
       if (state.gameOver || state.busy || state.activeTurn !== 'me') return;
@@ -1493,7 +1789,7 @@
       if (state.mode === 'online') {
         state.busy = true;
         const meKey = state.myRole, oppKey = meKey === 'host' ? 'guest' : 'host';
-        const rRef = getRoomRef(state.roomId);
+        const rRef = getRoomRef(state.roomId, '2p');
         await runTransaction(rRef, (cur) => {
           if (!cur || cur.turn !== meKey || cur.status !== 'playing') return cur;
           cur[oppKey] = cur[oppKey] || {};
@@ -1514,10 +1810,7 @@
       }
 
       if (enemyDead) {
-        state.gameOver = true;
-        addCoins(10);
-        sfx.win();
-        renderBattle();
+        state.gameOver = true; addCoins(10); sfx.win(); renderBattle();
         document.getElementById('endModalTitle').textContent = 'Победа! 🎉 (+10 🪙)';
         document.getElementById('endModalText').textContent = 'Ты потопил весь флот противника.';
         document.getElementById('endModal').classList.add('active');
@@ -1575,9 +1868,7 @@
         ? `Бот потопил твой корабль на ${coordLabel(r, c)}!`
         : (res.hit ? `Бот попал на ${coordLabel(r, c)}!` : `Бот промахнулся (${coordLabel(r, c)}).`);
       if (countAliveShips(state.myData) === 0) {
-        state.gameOver = true;
-        sfx.miss();
-        renderBattle();
+        state.gameOver = true; sfx.miss(); renderBattle();
         document.getElementById('endModalTitle').textContent = 'Поражение';
         document.getElementById('endModalText').textContent = 'Бот потопил весь твой флот.';
         document.getElementById('endModal').classList.add('active');
@@ -1605,19 +1896,19 @@
       }
     });
     document.getElementById('standardShotBtn').addEventListener('click', () => {
-      state.selectedWeapon = 'standard';
-      state.aimCoord = null;
+      state.selectedWeapon = 'standard'; state.aimCoord = null;
       document.getElementById('arsenalDrawer').classList.remove('open');
       clearPreviews(document.getElementById('rightBattleGrid'));
       renderArsenal();
     });
     document.getElementById('bombBonusBtn').addEventListener('click', () => {
+      if (isTrioMode()) return;
       if ((state.myData.arsenal.bomb_3x3 || 0) > 0) {
-        state.selectedWeapon = 'bomb_3x3';
-        state.aimCoord = null;
+        state.selectedWeapon = 'bomb_3x3'; state.aimCoord = null;
         document.getElementById('arsenalDrawer').classList.remove('open');
         renderArsenal();
-        if (!state.gameOver && state.activeTurn === 'me') showShotPreview(4, 4);
+        const wrap = document.getElementById('rightBattleGrid');
+        if (!state.gameOver && state.activeTurn === 'me' && wrap) showShotPreview(wrap, 4, 4);
       }
     });
 
@@ -1625,12 +1916,15 @@
     document.getElementById('cancelWaitBtn').addEventListener('click', cancelWaitingRoom);
     document.getElementById('modeBotBtn').addEventListener('click', () => startSetup('bot'));
     document.getElementById('createRoomBtn').addEventListener('click', createOnlineRoom);
+    document.getElementById('createTrioBtn').addEventListener('click', createTrioRoom);
     document.getElementById('joinListBtn').addEventListener('click', openRoomsList);
     document.getElementById('refreshRoomsBtn').addEventListener('click', async () => {
       try {
         await ensureFirebase();
-        const snap = await get(getRoomsRootRef());
-        renderRoomsList(snap.exists() ? snap.val() : {});
+        const [s2, s3] = await Promise.all([get(getRooms2RootRef()), get(getRooms3RootRef())]);
+        latestRooms2 = s2.exists() ? s2.val() : {};
+        latestRooms3 = s3.exists() ? s3.val() : {};
+        renderCombinedRoomsList();
       } catch (err) { setLobbyError(err.message || 'Не удалось обновить.'); }
     });
     document.getElementById('autoPlaceBtn').addEventListener('click', () => { if (state.myReady) return; autoPlaceFleet(state.myData); sfx.click(); renderSetup(); });
@@ -1638,10 +1932,10 @@
     document.getElementById('toMenuBtn').addEventListener('click', goHome);
     document.getElementById('playAgainBtn').addEventListener('click', () => { document.getElementById('endModal').classList.remove('active'); startSetup(state.mode); });
     document.querySelectorAll('.quick-msg-btn').forEach(btn => btn.addEventListener('click', async () => {
-      if (state.mode !== 'online' || !state.roomId) return;
+      if (!state.roomId) return;
       const text = `${getPlayerName()}: ${btn.dataset.msg}`;
       document.getElementById('chatToast').textContent = text;
-      await update(getRoomRef(state.roomId), { chatSeq: Date.now(), lastChatText: text });
+      await update(getRoomRef(state.roomId, state.roomKind), { chatSeq: Date.now(), lastChatText: text });
     }));
 
     document.addEventListener('touchmove', (e) => {
