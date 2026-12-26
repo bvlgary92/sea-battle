@@ -174,8 +174,8 @@
 
     .board-container { display: inline-flex; flex-direction: column; align-items: center; }
     .board-header-label { font-size: 16px; font-weight: 900; color: var(--ink-dark); margin-bottom: 6px; }
-    .grid-with-coords { display: grid; grid-template-columns: 24px repeat(10, var(--cell-size)); grid-template-rows: 24px repeat(10, var(--cell-size)); user-select: none; }
-    .coord-cell { display: flex; align-items: center; justify-content: center; font-size: clamp(11px, 1.5vw, 14px); font-weight: 800; color: var(--ink); }
+    .grid-with-coords { display: grid; grid-template-columns: 22px repeat(10, var(--cell-size)); grid-template-rows: 22px repeat(10, var(--cell-size)); user-select: none; }
+    .coord-cell { display: flex; align-items: center; justify-content: center; font-size: clamp(10px, 1.5vw, 14px); font-weight: 800; color: var(--ink); }
     .board-frame {
       grid-column: 2 / span 10;
       grid-row: 2 / span 10;
@@ -273,8 +273,25 @@
     .modal-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
     @media (max-width: 820px) {
-      :root { --cell-size: clamp(26px, 8.2vw, 34px); }
-      .battle-boards { flex-direction: column; gap: 10px; }
+      :root { --cell-size: clamp(15px, min(4.1vw, 5.2dvh), 28px); }
+      .notebook-shell { padding: 4px; }
+      .notebook-page { padding-bottom: 12px; }
+      .top-bar { padding: 6px 10px 4px; }
+      .screen { padding: 8px 6px 6px; }
+      .battle-hud { padding: 6px 8px; gap: 6px; margin-bottom: 6px; }
+      .battle-status, .battle-log { font-size: 13px; margin-bottom: 4px; }
+      .board-header-label { font-size: 13px; margin-bottom: 3px; }
+      .grid-with-coords { grid-template-columns: 16px repeat(10, var(--cell-size)); grid-template-rows: 16px repeat(10, var(--cell-size)); }
+      .battle-boards {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 4px;
+      }
+      .turn-arrow-wrap { min-width: 28px; align-self: center; }
+      .turn-arrow { width: 26px; height: 26px; }
+      .turn-arrow-label { font-size: 9px; }
       .mode-cards, .lobby-grid { grid-template-columns: 1fr; max-width: 340px; margin-left: auto; margin-right: auto; }
     }
   </style>
@@ -498,6 +515,14 @@
       myReady: false, enemyReady: false, lastChatSeq: 0
     };
 
+    function tryLockLandscape() {
+      try {
+        if (screen.orientation && typeof screen.orientation.lock === 'function') {
+          screen.orientation.lock('landscape').catch(() => {});
+        }
+      } catch {}
+    }
+
     function withTimeout(promise, ms, label) {
       return Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error(`${label} (таймаут ${ms / 1000}с).`)), ms))]);
     }
@@ -690,6 +715,7 @@
       document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
       document.getElementById(name + 'Screen').classList.add('active');
       document.getElementById('homeBtn').style.display = name === 'menu' ? 'none' : 'inline-flex';
+      if (name === 'battle') tryLockLandscape();
     }
     function detachRoomListener() { if (roomRefActive && roomListenerActive) off(roomRefActive, 'value', roomListenerActive); roomRefActive = null; roomListenerActive = null; }
     function goHome() {
@@ -1089,3 +1115,9 @@
   </script>
 </body>
 </html>
+```[cite: 2]
+
+### Шаг 3. Пересобери и переустанови APK
+1. Загрузи обновлённые `index.html` и `manifest.webmanifest` в PWA Builder и пересобери APK.
+2. Удали старую версию с телефона и установи новый APK.
+3. Если на телефоне всё равно откроется вертикально, включи системный автоповорот в шторке Android (на части прошивок WebView/TWA игнорирует принудительный `lock`).
