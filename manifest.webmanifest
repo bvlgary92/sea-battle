@@ -1,26 +1,16 @@
 {
   "name": "Морской бой",
   "short_name": "Морской бой",
-  "description": "Морской бой против бота и онлайн по коду комнаты",
   "start_url": "./",
-  "scope": "./",
   "display": "standalone",
   "orientation": "landscape",
-  "background_color": "#fcfdff",
+  "background_color": "#3c36b0",
   "theme_color": "#3c36b0",
-  "lang": "ru",
   "icons": [
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/png"
     }
   ]
 }
